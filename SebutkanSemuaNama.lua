@@ -20,7 +20,7 @@ if old_gui then old_gui:Destroy() end
 -- KONFIGURASI OWNER, LINK GET KEY, & DISCORD
 -- ==========================================
 local DISCORD_INVITE_LINK = "https://discord.gg/nb8Jq8EKDG"
-local GET_KEY_LINK = "https://free-key-ea32be.netlify.app" -- Pautan Netlify anda
+local GET_KEY_LINK = "https://work.ink/3cuX/VIPWatHUB" -- Pautan 
 local WATFREE_MAX_WORDS = 10
 local KEY_SAVE_FILE = "WatHUB_VIP_LockData.json"
 
