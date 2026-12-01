@@ -1644,7 +1644,7 @@ local function build_wathub()
 
 	local sidebar = Instance.new("ScrollingFrame")
 	sidebar.Name                = "Sidebar"
-	sidebar.Size                = UDim2.new(0, 114, 1, -46)
+	sidebar.Size                = UDim2.new(0, 114, 1, -26)
 	sidebar.Position            = UDim2.fromOffset(8, 42)
 	sidebar.BackgroundColor3    = Theme.BgSidebar
 	sidebar.BorderSizePixel     = 0
@@ -1672,7 +1672,7 @@ local function build_wathub()
 	-- KAWASAN KANDUNGAN DISELARASKAN NGAM DENGAN MENU 440
 	local content_area = Instance.new("Frame")
 	content_area.Name               = "ContentArea"
-	content_area.Size               = UDim2.new(1, -134, 1, -46)
+	content_area.Size               = UDim2.new(1, -134, 1, -26)
 	content_area.Position           = UDim2.fromOffset(128, 42)
 	content_area.BackgroundTransparency = 1
 	content_area.ZIndex             = 3
