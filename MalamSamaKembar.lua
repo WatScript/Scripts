@@ -1428,12 +1428,12 @@ local function build_wathub()
 	local ctrl = create_feature_controllers(state, track, parent_gui)
 
 	-- PERKECILKAN LEBAR MENU UTAMA KEPADA 440 SUPAYA TIADA RUANG KOSONG BERLEBIHAN
-	local DEFAULT_MAIN_POS    = UDim2.new(0.5, -220, 0.5, -150)
+	local DEFAULT_MAIN_POS    = UDim2.new(0.5, -220, 0.5, -145)
 	local DEFAULT_RESTORE_POS = UDim2.new(0, 18, 0.45, 0)
 
 	local main = Instance.new("Frame")
 	main.Name             = "MainFrame"
-	main.Size             = UDim2.fromOffset(440, 280)
+	main.Size             = UDim2.fromOffset(440, 290)
 	main.Position         = DEFAULT_MAIN_POS
 	main.BackgroundColor3 = Theme.BgMain
 	main.BorderSizePixel  = 0
