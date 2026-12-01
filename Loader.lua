@@ -24,6 +24,10 @@ local SCRIPTS_BY_PLACE_ID = {
 		Name = "Malam Sama Nenek",
 		Url = "https://raw.githubusercontent.com/WatScript/Scripts/refs/heads/main/MalamSamaNenek.lua",
 	},
+	[136323989029623] = {
+		Name = "Malam Sama Kembar",
+		Url = "https://raw.githubusercontent.com/WatScript/Scripts/refs/heads/main/MalamSamaKembar.lua",
+	},
 }
 
 -- Letakkan PlaceId lobby di sini (pastikan PlaceId yang sama tidak berada di SCRIPTS_BY_PLACE_ID)
@@ -34,6 +38,11 @@ local LOBBY_MESSAGES_BY_PLACE_ID = {
 		Message = '<font color="#FFFFFF">Silakan masuk ke bus dahulu untuk memulakannya.</font>',
 	},
 	[91246277860636] = {
+		Status = "Lobby",
+		Color = "#FFD43B",
+		Message = '<font color="#FFFFFF">Silakan masuk ke bus dahulu untuk memulakannya.</font>',
+	},
+	[95525762235977] = {
 		Status = "Lobby",
 		Color = "#FFD43B",
 		Message = '<font color="#FFFFFF">Silakan masuk ke bus dahulu untuk memulakannya.</font>',
