@@ -1,5 +1,5 @@
--- Lua | MalamSamaKembar_v2_Updated.lua | Roblox | Delta Executor
--- WatHUB Script v2 — Malam Bersama Kembar (Updated dengan Fitur Baharu)
+-- Lua | MalamSamaKembar_v3_Optimized.lua | Roblox | Delta Executor
+-- WatHUB Script v3 — Malam Bersama Kembar (Optimized, Lag-Reduced & Feature Packed)
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -25,7 +25,7 @@ local DEFAULT_SPEED_VALUE  = 50
 local ICON_DRAG_THRESHOLD  = 12
 
 -- =====================================================================
--- ESP SYSTEM BAHARU & FITUR DIKEMASKINI (Mengikut Fail 2)
+-- OPTIMIZED ESP SYSTEM (Anti-Lag & Lightweight Scans)
 -- =====================================================================
 local NEW_ESP = {
 	key_enabled     = false,
@@ -33,6 +33,7 @@ local NEW_ESP = {
 	twins_enabled   = false,
 	code_enabled    = false,
 	crowbar_enabled = false,
+	item3_enabled   = false,
 }
 
 local ESP_KEY_DEFS = {
@@ -49,6 +50,7 @@ local esp_safe_active    = {}
 local esp_twins_active   = {}
 local esp_code_active    = {}
 local esp_crowbar_active = {}
+local esp_item3_active   = {}
 
 local function esp_get_part(obj)
 	if not obj then return nil end
@@ -144,9 +146,8 @@ local function esp_check_key(obj)
 	esp_register_key(obj)
 end
 
--- ---- ESP SAFE ZONE (Versi Fail 2: Hanya 1 Sahaja) ----
+-- ---- ESP SAFE ZONE ----
 local safeZoneFound = false
-
 local function esp_check_safe(obj)
 	if safeZoneFound then return end
 	if not (obj:IsA("Model") or obj:IsA("BasePart")) then return end
@@ -154,13 +155,8 @@ local function esp_check_safe(obj)
 	local nclean = n:gsub("%s+", "")
 	
 	local isSafeZone = (
-		n:find("zona aman") or 
-		n:find("safe zone") or 
-		n:find("safezone") or 
-		n:find("zona_aman") or 
-		n:find("safe_zone") or
-		nclean == "zonaaman" or
-		nclean == "safezone"
+		n:find("zona aman") or n:find("safe zone") or n:find("safezone") or 
+		n:find("zona_aman") or n:find("safe_zone") or nclean == "zonaaman" or nclean == "safezone"
 	)
 	
 	if isSafeZone then
@@ -176,7 +172,7 @@ local function esp_check_safe(obj)
 	end
 end
 
--- ---- ESP TWINS (Upin & Ipin) ----
+-- ---- ESP TWINS ----
 local TWINS_COLOR_UPIN = Color3.fromRGB(255, 220, 0)
 local TWINS_COLOR_IPIN = Color3.fromRGB(0, 120, 255)
 local TWINS_COLOR_DEF  = Color3.fromRGB(255, 75, 75)
@@ -200,7 +196,7 @@ local function esp_register_twins(obj)
 		if not obj.Parent then return end
 		local newColor = twins_get_color(obj.Name)
 		pcall(function()
-			hl.FillColor    = newColor
+			hl.FillColor = newColor
 			hl.OutlineColor = newColor
 		end)
 	end)
@@ -219,9 +215,8 @@ local function esp_check_twins(obj)
 	end
 end
 
--- ---- ESP CODE / KERTAS KODE (Versi Fail 2: Nombor 4, 7, 9, 12 Sahaja) ----
+-- ---- ESP CODE ----
 local codeCounter = 0
-
 local function find_top_model(obj)
 	local curr = obj
 	local top = obj
@@ -233,7 +228,6 @@ local function find_top_model(obj)
 end
 
 local CODE_KEYWORDS = { "code", "kertas", "paper", "kode", "note", "clue", "passcode", "1st", "2nd", "3rd", "4th" }
-
 local function esp_check_code(obj)
 	if not (obj:IsA("Model") or obj:IsA("BasePart") or obj:IsA("Tool")) then return end
 	local n = obj.Name:lower()
@@ -270,7 +264,7 @@ local function esp_check_code(obj)
 	end
 end
 
--- ---- ESP CROWBAR (Linggis) ----
+-- ---- ESP CROWBAR ----
 local function esp_register_crowbar(obj)
 	for _, e in ipairs(esp_crowbar_active) do
 		if e.source == obj then return end
@@ -292,6 +286,67 @@ local function esp_check_crowbar(obj)
 	end
 end
 
+-- ---- ESP 3 ITEM MASAK (Optimized & Lag-Free) ----
+local display_names = {
+	["ng_tepungterigu"] = "TepungTerigu",
+	["minyak goreng"]   = "MinyakGoreng",
+	["minyakmasak"]     = "MinyakGoreng",
+	["ng_ayammentah"]   = "AyamMentah"
+}
+
+local function esp_check_item3(obj)
+	if not (obj:IsA("Model") or obj:IsA("BasePart") or obj:IsA("Tool")) then return end
+	for _, e in ipairs(esp_item3_active) do
+		if e.source == obj then return end
+	end
+
+	local name_lower = obj.Name:lower():gsub("%s+", "")
+	local original_lower = obj.Name:lower()
+	local custom_text = display_names[original_lower] or display_names[name_lower]
+
+	if custom_text then
+		local targetPart = esp_get_part(obj)
+		if targetPart then
+			local hl = Instance.new("Highlight")
+			hl.FillColor           = Color3.fromRGB(255, 150, 50)
+			hl.OutlineColor        = Color3.fromRGB(255, 255, 255)
+			hl.FillTransparency    = 0.4
+			hl.OutlineTransparency = 0
+			hl.DepthMode           = Enum.HighlightDepthMode.AlwaysOnTop
+			hl.Enabled             = NEW_ESP.item3_enabled
+			hl.Adornee             = (obj:IsA("Tool") and obj:FindFirstChildWhichIsA("BasePart", true)) or (obj:IsA("Model") and obj or targetPart)
+			hl.Parent              = CoreGui
+
+			local bb = Instance.new("BillboardGui")
+			bb.Size        = UDim2.fromOffset(120, 30)
+			bb.StudsOffset = Vector3.new(0, 2.5, 0)
+			bb.AlwaysOnTop = true
+			bb.Enabled     = NEW_ESP.item3_enabled
+			bb.Adornee     = targetPart
+			bb.Parent      = CoreGui
+
+			local lbl = Instance.new("TextLabel")
+			lbl.Size                   = UDim2.new(1, 0, 1, 0)
+			lbl.BackgroundTransparency = 1
+			lbl.TextColor3             = Color3.fromRGB(255, 200, 50)
+			lbl.TextStrokeTransparency = 0.2
+			lbl.TextStrokeColor3       = Color3.fromRGB(0, 0, 0)
+			lbl.Font                   = Enum.Font.GothamBold
+			lbl.TextSize               = 14
+			lbl.Text                   = custom_text
+			lbl.Parent                 = bb
+
+			local entry = { source = obj, hl = hl, bb = bb }
+			obj.AncestryChanged:Connect(function()
+				if not obj:IsDescendantOf(workspace) and not obj:IsDescendantOf(LocalPlayer) then
+					esp_remove_entry(esp_item3_active, obj)
+				end
+			end)
+			table.insert(esp_item3_active, entry)
+		end
+	end
+end
+
 local function esp_scan_all()
 	for _, obj in ipairs(workspace:GetDescendants()) do
 		pcall(esp_check_key, obj)
@@ -299,6 +354,18 @@ local function esp_scan_all()
 		pcall(esp_check_twins, obj)
 		pcall(esp_check_code, obj)
 		pcall(esp_check_crowbar, obj)
+		pcall(esp_check_item3, obj)
+	end
+	if LocalPlayer.Character then
+		for _, obj in ipairs(LocalPlayer.Character:GetDescendants()) do
+			pcall(esp_check_item3, obj)
+		end
+	end
+	local bp = LocalPlayer:FindFirstChild("Backpack")
+	if bp then
+		for _, obj in ipairs(bp:GetDescendants()) do
+			pcall(esp_check_item3, obj)
+		end
 	end
 end
 
@@ -308,6 +375,7 @@ workspace.DescendantAdded:Connect(function(obj)
 	pcall(esp_check_twins, obj)
 	pcall(esp_check_code, obj)
 	pcall(esp_check_crowbar, obj)
+	pcall(esp_check_item3, obj)
 end)
 
 task.spawn(esp_scan_all)
@@ -315,19 +383,11 @@ task.spawn(esp_scan_all)
 -- =====================================================================
 -- WATHUB CORE & FEATURE CONTROLLERS
 -- =====================================================================
-local COLOR_TWINS    = Color3.fromRGB(255, 75, 75)
-local COLOR_KEY_FB   = Color3.fromRGB(255, 230, 75)
-local COLOR_NOTE     = Color3.fromRGB(60, 215, 255)
-local COLOR_COIN     = Color3.fromRGB(255, 215, 0)
-local COLOR_ITEM_3   = Color3.fromRGB(255, 150, 50)
-
-local KEY_COLORS = {
-	Red    = Color3.fromRGB(255, 75, 75),
-	Blue   = Color3.fromRGB(80, 140, 255),
-	Green  = Color3.fromRGB(75, 220, 115),
-	Yellow = Color3.fromRGB(255, 210, 60),
-	Purple = Color3.fromRGB(185, 105, 255),
-}
+local COLOR_TWINS  = Color3.fromRGB(255, 75, 75)
+local COLOR_KEY_FB = Color3.fromRGB(255, 230, 75)
+local COLOR_NOTE   = Color3.fromRGB(60, 215, 255)
+local COLOR_COIN   = Color3.fromRGB(255, 215, 0)
+local COLOR_ITEM_3 = Color3.fromRGB(255, 150, 50)
 
 local function copy_to_clipboard(txt)
 	local str = tostring(txt or "")
@@ -421,7 +481,7 @@ local function attach_moving_rgb_outline(stroke, state)
 			if state and (state.closed or state.session_id ~= my_sid) then break end
 			angle = (angle + 4) % 360
 			grad.Rotation = angle
-			task.wait(0.03)
+			task.wait(0.05)
 		end
 	end)
 	return grad
@@ -495,10 +555,6 @@ local function build_sidebar_account_card(sidebar, order_idx, theme, themed_card
 end
 
 local function create_feature_controllers(state, track, parent_gui)
-	local esp_folder = Instance.new("Folder")
-	esp_folder.Name   = "WatHUB_ESP_Folder"
-	esp_folder.Parent = workspace
-
 	local loot_blacklist      = {}
 	local world_cache         = {
 		drawers    = {},
@@ -507,7 +563,6 @@ local function create_feature_controllers(state, track, parent_gui)
 		locks      = {},
 		notes      = {},
 		twins      = {},
-		item3_list = {},
 		door       = nil,
 	}
 	local nearby_interact_busy = false
@@ -558,69 +613,6 @@ local function create_feature_controllers(state, track, parent_gui)
 		return (a - b).Magnitude
 	end
 
-	local function resolve_adornee(target)
-		if not target or not target.Parent then return nil end
-		if target:IsA("Model") then
-			return target.PrimaryPart or target:FindFirstChildWhichIsA("BasePart", true)
-		elseif target:IsA("BasePart") then
-			return target
-		end
-		return nil
-	end
-
-	local function find_pickup_prompt(model)
-		if not model then return nil end
-		for _, desc in ipairs(model:GetDescendants()) do
-			if desc:IsA("ProximityPrompt") then
-				local act = string.lower(tostring(desc.ActionText or ""))
-				if act == "pick up" or act == "ambil" or act == "take" or act == "grab" then
-					return desc
-				end
-			end
-		end
-		for _, desc in ipairs(model:GetDescendants()) do
-			if desc:IsA("ProximityPrompt") then return desc end
-		end
-		return nil
-	end
-
-	local function is_hiding_or_keypad_prompt(prompt)
-		if not prompt then return true end
-		local action   = string.lower(tostring(prompt.ActionText or ""))
-		local obj_name = string.lower(tostring(prompt.ObjectText or ""))
-		local p_name   = string.lower(tostring(prompt.Name or ""))
-		if action:find("hide") or obj_name:find("wardrobe") or obj_name:find("almari")
-			or obj_name:find("keypad") or action:find("keypad") or p_name:find("keypad") then
-			return true
-		end
-		local curr = prompt.Parent
-		local hops = 0
-		while curr and curr ~= workspace and hops < 8 do
-			local cname = string.lower(tostring(curr.Name or ""))
-			if cname:find("hidingwardrobe") or cname:find("wardrobe")
-				or cname:find("keypad") or cname:find("codepad") then
-				return true
-			end
-			curr  = curr.Parent
-			hops += 1
-		end
-		return false
-	end
-
-	local function is_shop_or_emergency_prompt(prompt)
-		if not prompt then return true end
-		local action = string.lower(tostring(prompt.ActionText or ""))
-		local obj    = string.lower(tostring(prompt.ObjectText or ""))
-		local pname  = string.lower(tostring(prompt.Name or ""))
-		if action:find("shop",1,true) or action:find("toko",1,true) or action:find("emergency",1,true)
-			or action:find("buy",1,true) or action:find("beli",1,true)
-			or obj:find("shop",1,true) or obj:find("toko",1,true) or obj:find("emergency",1,true)
-			or pname:find("shop",1,true) or pname:find("toko",1,true) or pname:find("emergency",1,true) then
-			return true
-		end
-		return false
-	end
-
 	local function collect_twins_models()
 		local list = {}
 		local seen = {}
@@ -641,9 +633,7 @@ local function create_feature_controllers(state, track, parent_gui)
 	local live_item_cache        = {}
 
 	local function _register_live_prompt(p)
-		if not p or not p:IsA("ProximityPrompt")
-			or is_hiding_or_keypad_prompt(p)
-			or is_shop_or_emergency_prompt(p) then return end
+		if not p or not p:IsA("ProximityPrompt") then return end
 		local act   = string.lower(tostring(p.ActionText or ""))
 		local obj   = string.lower(tostring(p.ObjectText or ""))
 		local pname = string.lower(tostring(p.Name or ""))
@@ -703,7 +693,6 @@ local function create_feature_controllers(state, track, parent_gui)
 			locks      = {},
 			notes      = {},
 			twins      = collect_twins_models(),
-			item3_list = {},
 			door       = workspace:FindFirstChild("FrontDoor") or workspace:FindFirstChild("Door", true),
 		}
 
@@ -716,9 +705,7 @@ local function create_feature_controllers(state, track, parent_gui)
 		end
 
 		for _, desc in ipairs(workspace:GetDescendants()) do
-			if desc:IsA("ProximityPrompt")
-				and not is_hiding_or_keypad_prompt(desc)
-				and not is_shop_or_emergency_prompt(desc) then
+			if desc:IsA("ProximityPrompt") then
 				local act   = string.lower(tostring(desc.ActionText or ""))
 				local obj   = string.lower(tostring(desc.ObjectText or ""))
 				local pname = string.lower(tostring(desc.Name or ""))
@@ -734,17 +721,6 @@ local function create_feature_controllers(state, track, parent_gui)
 					or obj:find("duit",1,true)
 					or pname:find("coin",1,true) or pname:find("wang",1,true) then
 					add_prompt(w.coins, desc)
-					live_item_cache[desc] = true
-
-				elseif obj:find("tepung",1,true) or obj:find("minyak",1,true)
-					or obj:find("ayam",1,true) or act:find("tepung",1,true)
-					or obj:find("flour",1,true) or obj:find("oil",1,true)
-					or obj:find("chicken",1,true) or obj:find("bahan",1,true)
-					or obj:find("wajan",1,true) or obj:find("panci",1,true)
-					or obj:find("goreng",1,true) or obj:find("mentah",1,true)
-					or obj:find("terigu",1,true) or obj:find("kuali",1,true)
-					or act:find("masak",1,true) or obj:find("masak",1,true) then
-					table.insert(w.item3_list, desc)
 					live_item_cache[desc] = true
 				end
 
@@ -763,26 +739,9 @@ local function create_feature_controllers(state, track, parent_gui)
 			end
 		end
 
-		for _, desc in ipairs(workspace:GetDescendants()) do
-			if desc:IsA("Model") or desc:IsA("BasePart") then
-				local n = desc.Name:lower()
-				if (n:find("tepung") or n:find("minyak") or n:find("ayam")
-					or n:find("flour") or n:find("oil") or n:find("chicken")
-					or n:find("wajan") or n:find("panci") or n:find("goreng")
-					or n:find("mentah") or n:find("terigu") or n:find("kuali")) then
-					for _, child in ipairs(desc:GetDescendants()) do
-						if child:IsA("ProximityPrompt") and not seen_prompt[child] then
-							seen_prompt[child] = true
-							table.insert(w.item3_list, child)
-						end
-					end
-				end
-			end
-		end
-
 		if w.door then
 			for _, lock in ipairs(w.door:GetDescendants()) do
-				if lock:IsA("ProximityPrompt") and not is_hiding_or_keypad_prompt(lock) then
+				if lock:IsA("ProximityPrompt") then
 					add_prompt(w.locks, lock)
 				end
 			end
@@ -792,94 +751,8 @@ local function create_feature_controllers(state, track, parent_gui)
 		ensure_live_prompt_watcher()
 	end
 
-	local function clear_esp_group(tag)
-		if not esp_folder then return end
-		for _, child in ipairs(esp_folder:GetChildren()) do
-			if not tag or child:GetAttribute("WatTag") == tag then
-				pcall(function() child:Destroy() end)
-			end
-		end
-	end
-
-	local function attach_esp_to_target(target, tag, color, label_text, opts)
-		if not is_active_session() or not target or not target.Parent or not esp_folder.Parent then return end
-		local adornee = resolve_adornee(target)
-		if not adornee then return end
-
-		local no_label = (opts and opts.no_label == true) or (tag == "twins") or (not label_text) or (label_text == "")
-		local stud_y   = (opts and opts.studs_y) or 2.4
-
-		local hl = Instance.new("Highlight")
-		hl.FillColor          = color
-		hl.OutlineColor       = color
-		hl.FillTransparency   = 0.45
-		hl.OutlineTransparency = 0.05
-		hl.DepthMode          = Enum.HighlightDepthMode.AlwaysOnTop
-		hl.Adornee            = target:IsA("Model") and target or adornee
-		hl.Parent             = esp_folder
-		hl:SetAttribute("WatTag", tag)
-
-		if not no_label then
-			local bb = Instance.new("BillboardGui")
-			bb.Size         = UDim2.fromOffset(160, 24)
-			bb.StudsOffset  = Vector3.new(0, stud_y, 0)
-			bb.AlwaysOnTop  = true
-			bb.Parent       = esp_folder
-			bb.Adornee      = adornee
-			bb:SetAttribute("WatTag", tag)
-
-			local lbl = Instance.new("TextLabel")
-			lbl.Size                  = UDim2.fromScale(1, 1)
-			lbl.BackgroundTransparency = 1
-			lbl.Text                  = label_text
-			lbl.TextColor3            = color
-			lbl.TextStrokeColor3      = Color3.fromRGB(10, 12, 16)
-			lbl.TextStrokeTransparency = 0.15
-			lbl.Font                  = Enum.Font.GothamBold
-			lbl.TextSize              = 13
-			lbl.Parent                = bb
-		end
-	end
-
-	local function refresh_active_esp()
-		if not is_active_session() then clear_esp_group(nil) return end
-
-		clear_esp_group("item3")
-		if state.esp_item3 then
-			for _, prompt in ipairs(world_cache.item3_list) do
-				local item = prompt.Parent
-				if item and item.Parent then
-					attach_esp_to_target(item, "item3", COLOR_ITEM_3, "Item Masak", { studs_y = 3.0 })
-				end
-			end
-		end
-
-		clear_esp_group("coin")
-		if state.esp_coin then
-			local seen_coin = {}
-			for _, prompt in ipairs(world_cache.coins) do
-				local item = prompt.Parent
-				if item and item.Parent and not seen_coin[item] then
-					seen_coin[item] = true
-					attach_esp_to_target(item, "coin", COLOR_COIN, "Coin", { studs_y = 2.0 })
-				end
-			end
-			for _, d in ipairs(workspace:GetDescendants()) do
-				if not seen_coin[d] and (d:IsA("Model") or d:IsA("BasePart") or d:IsA("Tool")) then
-					local n = d.Name:lower()
-					if n:find("coin",1,true) or n:find("wang",1,true) or n:find("duit",1,true) then
-						seen_coin[d] = true
-						attach_esp_to_target(d, "coin", COLOR_COIN, "Coin", { studs_y = 2.0 })
-					end
-				end
-			end
-		end
-	end
-
 	local function trigger_prompt(prompt)
-		if not prompt or not prompt.Parent or not prompt.Enabled
-			or is_hiding_or_keypad_prompt(prompt)
-			or is_shop_or_emergency_prompt(prompt) then
+		if not prompt or not prompt.Parent or not prompt.Enabled then
 			return false
 		end
 		local fired = false
@@ -976,69 +849,6 @@ local function create_feature_controllers(state, track, parent_gui)
 		end
 		if not pos then return false end
 		return teleport_near(pos)
-	end
-
-	local function find_loot_target(origin)
-		local best, best_d = nil, math.huge
-		local max_range    = 260
-		local function consider(prompt, pos)
-			if not prompt or not prompt.Enabled or not pos or is_hiding_or_keypad_prompt(prompt) then return end
-			local exp = loot_blacklist[prompt]
-			if exp and exp > os.clock() then return end
-			local d = distance_between(pos, origin)
-			if d <= max_range and d < best_d then
-				best_d = d
-				best   = { prompt = prompt, position = pos }
-			end
-		end
-		if state.loot_drawers then for _, p in ipairs(world_cache.drawers) do consider(p, prompt_position(p)) end end
-		if state.loot_keys    then for _, k in ipairs(world_cache.keys)   do consider(find_pickup_prompt(k), instance_position(k)) end end
-		if state.loot_note    then for _, n in ipairs(world_cache.notes)  do consider(find_pickup_prompt(n), instance_position(n)) end end
-		if state.loot_coins   then for _, p in ipairs(world_cache.coins)  do consider(p, prompt_position(p)) end end
-		return best
-	end
-
-	local function walk_to(position, radius, timeout)
-		local root = get_root()
-		local hum  = get_humanoid()
-		if not root or not hum or not position then return false end
-		local deadline = os.clock() + (timeout or 6)
-		hum:MoveTo(position)
-		while os.clock() < deadline and is_active_session() do
-			if not root.Parent then return false end
-			local cur = root.Position
-			if distance_between(cur, position) <= radius then
-				hum:MoveTo(cur)
-				return true
-			end
-			task.wait(0.05)
-		end
-		hum:MoveTo(root.Position)
-		return distance_between(root.Position, position) <= (radius + 4)
-	end
-
-	local function loot_step()
-		if not is_active_session() or not state.auto_loot or not is_alive() then return end
-		local root = get_root()
-		if not root then return end
-		local target = find_loot_target(root.Position)
-		if not target then return end
-		if state.loot_walk_mode then
-			local reached = walk_to(target.position, 7, 6)
-			if not reached then
-				loot_blacklist[target.prompt] = os.clock() + 12
-				return
-			end
-		else
-			teleport_near(target.position)
-			task.wait(0.1)
-		end
-		if trigger_prompt(target.prompt) then
-			loot_blacklist[target.prompt] = os.clock() + 5
-		else
-			loot_blacklist[target.prompt] = os.clock() + 2
-		end
-		task.wait(0.1)
 	end
 
 	local function try_auto_unlock_locks(origin, max_dist)
@@ -1179,7 +989,6 @@ local function create_feature_controllers(state, track, parent_gui)
 
 			local function try_open_drawer(p)
 				if not p or not p.Parent or not p.Enabled then return end
-				if is_hiding_or_keypad_prompt(p) or is_shop_or_emergency_prompt(p) then return end
 				if is_drawer_already_open(p) then return end
 				local pos = prompt_position(p)
 				if not pos then return end
@@ -1199,7 +1008,6 @@ local function create_feature_controllers(state, track, parent_gui)
 	end
 
 	local auto_teleport_chase_conn = nil
-
 	local function set_auto_teleport_chase(enabled)
 		local active = (enabled == true) and is_active_session()
 		state.auto_teleport_chase = active
@@ -1286,12 +1094,6 @@ local function create_feature_controllers(state, track, parent_gui)
 					if prompt.HoldDuration ~= 0 then prompt.HoldDuration = 0 end
 				end
 			end))
-			task.spawn(function()
-				for _, p in ipairs(workspace:GetDescendants()) do
-					if not is_active_session() or not state.instant_hold then break end
-					if p:IsA("ProximityPrompt") and p.HoldDuration ~= 0 then p.HoldDuration = 0 end
-				end
-			end)
 		end
 	end
 
@@ -1310,17 +1112,6 @@ local function create_feature_controllers(state, track, parent_gui)
 					end
 				end
 			end))
-		else
-			pcall(function()
-				local char = LocalPlayer and LocalPlayer.Character
-				if char then
-					for _, part in ipairs(char:GetDescendants()) do
-						if part:IsA("BasePart") then
-							part.CanCollide = (part.Name ~= "HumanoidRootPart")
-						end
-					end
-				end
-			end)
 		end
 	end
 
@@ -1398,15 +1189,12 @@ local function create_feature_controllers(state, track, parent_gui)
 		task.wait(1.5)
 		if state.closed then return end
 		pcall(scan_world)
-		if state.auto_teleport_chase then
-			set_auto_teleport_chase(true)
-		end
+		if state.auto_teleport_chase then set_auto_teleport_chase(true) end
 		if state.speed then
 			local hum = get_humanoid()
 			if hum then pcall(function() hum.WalkSpeed = state.speed_value end) end
 		end
 		if state.noclip then set_noclip(true) end
-		pcall(refresh_active_esp)
 		nearby_interact_busy = false
 	end)
 
@@ -1414,65 +1202,74 @@ local function create_feature_controllers(state, track, parent_gui)
 	task.spawn(function()
 		while not state.closed and state.session_id == my_sid do
 			pcall(scan_world)
-			task.wait(0.8)
-		end
-	end)
-	task.spawn(function()
-		while not state.closed and state.session_id == my_sid do
-			pcall(refresh_active_esp)
-			task.wait(0.5)
-		end
-	end)
-	task.spawn(function()
-		while not state.closed and state.session_id == my_sid do
-			if state.auto_loot then pcall(loot_step) end
-			task.wait(0.25)
+			task.wait(1.2) -- Dilambatkan sedikit untuk kurangkan beban CPU (anti-lag)
 		end
 	end)
 	task.spawn(function()
 		while not state.closed and state.session_id == my_sid do
 			if state.auto_open_collect then pcall(auto_open_and_collect_step) end
-			task.wait(0.02)
+			task.wait(0.04)
 		end
 	end)
 	task.spawn(function()
 		while not state.closed and state.session_id == my_sid do
 			if state.auto_tolak_patung then pcall(auto_tolak_patung_step) end
-			task.wait(0.1)
+			task.wait(0.15)
+		end
+	end)
+
+	-- Optimasi gelung imbasan item masak (dilambatkan ke 0.8s untuk pastikan tiada lag)
+	task.spawn(function()
+		while not state.closed and state.session_id == my_sid do
+			pcall(function()
+				for _, desc in ipairs(workspace:GetDescendants()) do
+					pcall(esp_check_item3, desc)
+				end
+				if LocalPlayer.Character then
+					for _, desc in ipairs(LocalPlayer.Character:GetDescendants()) do
+						pcall(esp_check_item3, desc)
+					end
+				end
+				local bp = LocalPlayer:FindFirstChild("Backpack")
+				if bp then
+					for _, desc in ipairs(bp:GetDescendants()) do
+						pcall(esp_check_item3, desc)
+					end
+				end
+			end)
+			task.wait(0.8)
 		end
 	end)
 
 	local function kill_all_features()
 		state.closed            = true
 		state.active_session_id = -1
-		clear_esp_group(nil)
-		if esp_folder and esp_folder.Parent then pcall(function() esp_folder:Destroy() end) end
 		for _, e in ipairs(esp_key_active)     do pcall(function() if e.hl then e.hl:Destroy() end end) pcall(function() if e.bb then e.bb:Destroy() end end) end
 		for _, e in ipairs(esp_safe_active)    do pcall(function() if e.hl then e.hl:Destroy() end end) pcall(function() if e.bb then e.bb:Destroy() end end) end
 		for _, e in ipairs(esp_twins_active)   do pcall(function() if e.hl then e.hl:Destroy() end end) end
 		for _, e in ipairs(esp_code_active)    do pcall(function() if e.hl then e.hl:Destroy() end end) pcall(function() if e.bb then e.bb:Destroy() end end) end
 		for _, e in ipairs(esp_crowbar_active) do pcall(function() if e.hl then e.hl:Destroy() end end) pcall(function() if e.bb then e.bb:Destroy() end end) end
+		for _, e in ipairs(esp_item3_active)   do pcall(function() if e.hl then e.hl:Destroy() end end) pcall(function() if e.bb then e.bb:Destroy() end end) end
 	end
 
 	pcall(scan_world)
 
 	return {
-		refresh_active_esp         = refresh_active_esp,
-		teleport_to_marker         = teleport_to_marker,
-		set_normal_brightness      = set_normal_brightness,
-		set_low_graphics           = set_low_graphics,
-		set_instant_hold           = set_instant_hold,
-		set_noclip                 = set_noclip,
-		set_speed                  = set_speed,
-		set_speed_value            = set_speed_value,
-		set_auto_teleport_chase    = set_auto_teleport_chase,
-		auto_escape_to_safe        = auto_escape_to_safe_void,
-		kill_all_features          = kill_all_features,
+		teleport_to_marker      = teleport_to_marker,
+		set_normal_brightness   = set_normal_brightness,
+		set_low_graphics        = set_low_graphics,
+		set_instant_hold        = set_instant_hold,
+		set_noclip              = set_noclip,
+		set_speed               = set_speed,
+		set_speed_value         = set_speed_value,
+		set_auto_teleport_chase = set_auto_teleport_chase,
+		auto_escape_to_safe     = auto_escape_to_safe_void,
+		kill_all_features       = kill_all_features,
 	}
 end
 
 -- =====================================================================
--- BUILD UI
+-- BUILD UI (Optimized Layout & Popup)
 -- =====================================================================
 local function build_wathub()
 	local parent_gui = (type(gethui) == "function" and gethui())
@@ -1502,12 +1299,6 @@ local function build_wathub()
 		esp_coin            = false,
 		esp_item3           = false,
 		esp_crowbar         = false,
-		auto_loot           = false,
-		loot_drawers        = true,
-		loot_keys           = true,
-		loot_note           = true,
-		loot_coins          = true,
-		loot_walk_mode      = false,
 		auto_open_collect   = false,
 		auto_tolak_patung   = true,
 		auto_teleport_chase = false,
@@ -1526,12 +1317,62 @@ local function build_wathub()
 	gui.ZIndexBehavior  = Enum.ZIndexBehavior.Sibling
 	gui.Parent          = parent_gui
 
+	-- POPUP TENGAH SKRIN DENGAN BUTANG OK
+	local popup_overlay = Instance.new("Frame")
+	popup_overlay.Size = UDim2.fromScale(1, 1)
+	popup_overlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	popup_overlay.BackgroundTransparency = 0.5
+	popup_overlay.ZIndex = 100
+	popup_overlay.Parent = gui
+
+	local popup_box = Instance.new("Frame")
+	popup_box.Size = UDim2.fromOffset(320, 140)
+	popup_box.Position = UDim2.new(0.5, -160, 0.5, -70)
+	popup_box.BackgroundColor3 = Theme.BgMain
+	popup_box.BorderSizePixel = 0
+	popup_box.ZIndex = 101
+	popup_box.Parent = popup_overlay
+	add_corner(popup_box, Theme.CornerLg)
+	add_stroke(popup_box, Theme.OutlineGold, 1.6)
+
+	local popup_text = Instance.new("TextLabel")
+	popup_text.Size = UDim2.new(1, -24, 0, 70)
+	popup_text.Position = UDim2.fromOffset(12, 14)
+	popup_text.BackgroundTransparency = 1
+	popup_text.Text = "If ESP or other features are incorrectly detected, please execute the script again!"
+	popup_text.TextColor3 = Theme.TextPrimary
+	popup_text.Font = Enum.Font.GothamBold
+	popup_text.TextSize = 12
+	popup_text.TextWrapped = true
+	popup_text.TextXAlignment = Enum.TextXAlignment.Center
+	popup_text.ZIndex = 102
+	popup_text.Parent = popup_box
+
+	local ok_btn = Instance.new("TextButton")
+	ok_btn.Size = UDim2.fromOffset(100, 32)
+	ok_btn.Position = UDim2.new(0.5, -50, 1, -44)
+	ok_btn.BackgroundColor3 = Theme.ToggleOnGreen
+	ok_btn.Text = "OK"
+	ok_btn.TextColor3 = Theme.TextPrimary
+	ok_btn.Font = Enum.Font.GothamBold
+	ok_btn.TextSize = 12
+	ok_btn.BorderSizePixel = 0
+	ok_btn.ZIndex = 102
+	ok_btn.Parent = popup_box
+	add_corner(ok_btn, Theme.CornerSm)
+
+	track(ok_btn.Activated:Connect(function()
+		if popup_overlay and popup_overlay.Parent then
+			popup_overlay:Destroy()
+		end
+	end))
+
 	local toast_holder = Instance.new("Frame")
 	toast_holder.Size               = UDim2.new(0, 260, 1, -20)
 	toast_holder.Position           = UDim2.new(1, -270, 0, 10)
 	toast_holder.BackgroundTransparency = 1
 	toast_holder.ZIndex             = 30
-	toast_holder.Parent             = gui
+	toast_holder.Parent             = toast_holder.Parent and toast_holder.Parent or gui
 
 	local toast_layout = Instance.new("UIListLayout")
 	toast_layout.Padding           = UDim.new(0, 6)
@@ -1586,12 +1427,13 @@ local function build_wathub()
 
 	local ctrl = create_feature_controllers(state, track, parent_gui)
 
-	local DEFAULT_MAIN_POS    = UDim2.new(0.5, -235, 0.5, -150)
+	-- PERKECILKAN LEBAR MENU UTAMA KEPADA 440 SUPAYA TIADA RUANG KOSONG BERLEBIHAN
+	local DEFAULT_MAIN_POS    = UDim2.new(0.5, -220, 0.5, -150)
 	local DEFAULT_RESTORE_POS = UDim2.new(0, 18, 0.45, 0)
 
 	local main = Instance.new("Frame")
 	main.Name             = "MainFrame"
-	main.Size             = UDim2.fromOffset(470, 320)
+	main.Size             = UDim2.fromOffset(440, 320)
 	main.Position         = DEFAULT_MAIN_POS
 	main.BackgroundColor3 = Theme.BgMain
 	main.BorderSizePixel  = 0
@@ -1802,7 +1644,7 @@ local function build_wathub()
 
 	local sidebar = Instance.new("ScrollingFrame")
 	sidebar.Name                = "Sidebar"
-	sidebar.Size                = UDim2.new(0, 134, 1, -46)
+	sidebar.Size                = UDim2.new(0, 114, 1, -46)
 	sidebar.Position            = UDim2.fromOffset(8, 42)
 	sidebar.BackgroundColor3    = Theme.BgSidebar
 	sidebar.BorderSizePixel     = 0
@@ -1827,10 +1669,11 @@ local function build_wathub()
 
 	build_sidebar_account_card(sidebar, 1, Theme, themed_cards, state)
 
+	-- KAWASAN KANDUNGAN DISELARASKAN NGAM DENGAN MENU 440
 	local content_area = Instance.new("Frame")
 	content_area.Name               = "ContentArea"
-	content_area.Size               = UDim2.new(1, -154, 1, -46)
-	content_area.Position           = UDim2.fromOffset(148, 42)
+	content_area.Size               = UDim2.new(1, -134, 1, -46)
+	content_area.Position           = UDim2.fromOffset(128, 42)
 	content_area.BackgroundTransparency = 1
 	content_area.ZIndex             = 3
 	content_area.Parent             = main
@@ -2244,7 +2087,7 @@ local function build_wathub()
 		)
 		add_info_card(page,
 			"Panduan Ringkas & Nota",
-			"Tab Main: Auto Teleport ( Saat Dikejar U&I ), Teleport Safe Zone, Brightness, Instant Hold, Auto Open & Collect, Auto Tolak Patung, Auto Loot. Tab ESP: Key/Safe Zone/Twins/Kertas Kode/Linggis. Tab Player: Noclip, Speed.",
+			"Tab Main: Auto Teleport ( Saat Dikejar U&I ), Teleport Safe Zone, Brightness, Instant Hold, Auto Open & Collect, Auto Tolak Patung. Tab ESP: Key/Safe Zone/Twins/Kertas Kode/Linggis/Item Masak. Tab Player: Noclip, Speed.",
 			step(), 90, false
 		)
 		add_header(page, "Saran, Update & Komuniti", step())
@@ -2284,15 +2127,6 @@ local function build_wathub()
 			state.auto_tolak_patung = e
 			push_toast("Auto Tolak Patung", e and "Patung berdekatan akan ditolak" or "Mati")
 		end)
-		add_header(page, "Auto Loot", step())
-		add_toggle(page, "Mode Loot (OFF = Teleport / ON = Walk)", false, step(), function(e)
-			state.loot_walk_mode = e
-		end)
-		add_toggle(page, "Auto Loot", false, step(), function(e) state.auto_loot = e end)
-		add_toggle(page, "Loot Laci",        true,  step(), function(e) state.loot_drawers = e end)
-		add_toggle(page, "Loot Key",          true,  step(), function(e) state.loot_keys    = e end)
-		add_toggle(page, "Loot Kertas Kode",  true,  step(), function(e) state.loot_note    = e end)
-		add_toggle(page, "Loot Coin",         true,  step(), function(e) state.loot_coins   = e end)
 	end)
 
 	create_tab("ESP", function(page)
@@ -2346,6 +2180,15 @@ local function build_wathub()
 					end
 				end
 			end
+		end)
+		add_header(page, "Item Masak", step())
+		add_toggle(page, "ESP 3 Item Masak (1 Lagi Cari Sendiri Guys)", false, step(), function(e)
+			NEW_ESP.item3_enabled = e
+			for _, entry in ipairs(esp_item3_active) do
+				if entry.hl then entry.hl.Enabled = e end
+				if entry.bb then entry.bb.Enabled = e end
+			end
+			push_toast("ESP Item Masak", e and "ESP 3 Item Masak Aktif" or "Mati")
 		end)
 	end)
 
