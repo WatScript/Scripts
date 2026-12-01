@@ -1433,7 +1433,7 @@ local function build_wathub()
 
 	local main = Instance.new("Frame")
 	main.Name             = "MainFrame"
-	main.Size             = UDim2.fromOffset(440, 320)
+	main.Size             = UDim2.fromOffset(440, 280)
 	main.Position         = DEFAULT_MAIN_POS
 	main.BackgroundColor3 = Theme.BgMain
 	main.BorderSizePixel  = 0
