@@ -1438,6 +1438,7 @@ local function build_wathub()
 	main.BackgroundColor3 = Theme.BgMain
 	main.BorderSizePixel  = 0
 	main.ZIndex           = 2
+	main.ClipsDescendants = true
 	main.Parent           = gui
 	add_corner(main, Theme.CornerLg)
 	add_stroke(main, Theme.OutlineGold, 1.6)
@@ -1652,6 +1653,7 @@ local function build_wathub()
 	sidebar.CanvasSize          = UDim2.fromOffset(0, 0)
 	sidebar.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	sidebar.ZIndex              = 3
+	sidebar.ClipsDescendants    = true
 	sidebar.Parent              = main
 	add_corner(sidebar, Theme.CornerMd)
 
@@ -1676,6 +1678,7 @@ local function build_wathub()
 	content_area.Position           = UDim2.fromOffset(128, 42)
 	content_area.BackgroundTransparency = 1
 	content_area.ZIndex             = 3
+	content_area.ClipsDescendants   = true
 	content_area.Parent             = main
 
 	local tabs           = {}
