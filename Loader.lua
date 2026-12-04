@@ -1,277 +1,623 @@
-local Players = game:GetService("Players")
-local StarterGui = game:GetService("StarterGui")
-local TweenService = game:GetService("TweenService")
-local RunService = game:GetService("RunService")
-local MarketplaceService = game:GetService("MarketplaceService")
+--[[
+ .____                  ________ ___.    _____                           __                
+ |    |    __ _______   \_____  \\_ |___/ ____\_ __  ______ ____ _____ _/  |_  ___________ 
+ |    |   |  |  \__  \   /   |   \| __ \   __\  |  \/  ___// ___\\__  \\   __\/  _ \_  __ \
+ |    |___|  |  // __ \_/    |    \ \_\ \  | |  |  /\___ \\  \___ / __ \|  | (  <_> )  | \/
+ |_______ \____/(____  /\_______  /___  /__| |____//____  >\___  >____  /__|  \____/|__|   
+         \/          \/         \/    \/                \/     \/     \/                   
+          \_Welcome to LuaObfuscator.com   (Alpha 0.10.9) ~  Much Love, Ferib 
 
-local HUB_NAME = "WatHUB"
-local VERSION = "v1.0"
+]]--
 
-local SCRIPTS_BY_PLACE_ID = {
-	[84882418635353] = {
-		Name = "Malam Sama Ayam",
-		Url = "https://raw.githubusercontent.com/WatScript/Scripts/refs/heads/main/MalamSamaRembo.lua",
-	},
-	[72594159905471] = {
-		Name = "Malam Sama Ayam - Chapter 2",
-		Url = "https://raw.githubusercontent.com/WatScript/Scripts/refs/heads/main/MalamSamaRemboCh2.lua",
-	},
-	[99066225512279] = {
-		Name = "Name Them All",
-		Url = "https://raw.githubusercontent.com/WatScript/Scripts/refs/heads/main/SebutkanSemuaNama.lua",
-	},
-	[101051454784523] = {
-		Name = "Malam Sama Nenek",
-		Url = "https://raw.githubusercontent.com/WatScript/Scripts/refs/heads/main/MalamSamaNenek.lua",
-	},
-	[136323989029623] = {
-		Name = "Malam Sama Kembar",
-		Url = "https://raw.githubusercontent.com/WatScript/Scripts/refs/heads/main/MalamSamaKembar.lua",
-	},
-}
-
--- Letakkan PlaceId lobby di sini (pastikan PlaceId yang sama tidak berada di SCRIPTS_BY_PLACE_ID)
-local LOBBY_MESSAGES_BY_PLACE_ID = {
-	[120078531045807] = {
-		Status = "Lobby",
-		Color = "#FFD43B",
-		Message = '<font color="#FFFFFF">Silakan masuk ke bus dahulu untuk memulakannya.</font>',
-	},
-	[91246277860636] = {
-		Status = "Lobby",
-		Color = "#FFD43B",
-		Message = '<font color="#FFFFFF">Silakan masuk ke bus dahulu untuk memulakannya.</font>',
-	},
-	[95525762235977] = {
-		Status = "Lobby",
-		Color = "#FFD43B",
-		Message = '<font color="#FFFFFF">Silakan masuk ke bus dahulu untuk memulakannya.</font>',
-	},
-}
-
-local function getCurrentGameName(placeId)
-	local ok, info = pcall(function()
-		return MarketplaceService:GetProductInfoAsync(placeId, Enum.InfoType.Asset)
-	end)
-
-	if ok and info and type(info.Name) == "string" and info.Name ~= "" then
-		return info.Name
-	end
-
-	if game.Name and game.Name ~= "" and game.Name ~= "Roblox" then
-		return game.Name
-	end
-
-	return "Place " .. tostring(placeId)
-end
-
-local function getParentGui()
-	local localPlayer = Players.LocalPlayer
-	if localPlayer then
-		local playerGui = localPlayer:FindFirstChildOfClass("PlayerGui")
-		if playerGui then
-			return playerGui
-		end
-	end
-
-	local coreOk, coreGui = pcall(function()
-		return game:GetService("CoreGui")
-	end)
-	if coreOk and coreGui then
-		return coreGui
-	end
-
-	return nil
-end
-
-local function showCustomNotify(statusLabel, statusColorHex, bodyRichText, duration)
-	local parentGui = getParentGui()
-	if not parentGui then
-		pcall(function()
-			StarterGui:SetCore("SendNotification", {
-				Title = HUB_NAME .. " | " .. statusLabel,
-				Text = bodyRichText:gsub("<[^>]+>", ""),
-				Duration = duration or 3,
-			})
-		end)
-		return
-	end
-
-	local oldGui = parentGui:FindFirstChild("WatHUB_CustomNotify")
-	if oldGui then
-		oldGui:Destroy()
-	end
-
-	local cardWidth = 310
-	local cardHeight = 64
-	local topMargin = 14
-	local rightMargin = 14
-
-	local screenGui = Instance.new("ScreenGui")
-	screenGui.Name = "WatHUB_CustomNotify"
-	screenGui.ResetOnSpawn = false
-	screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	screenGui.DisplayOrder = 999999
-	screenGui.Parent = parentGui
-
-	local card = Instance.new("Frame")
-	card.Name = "Card"
-	card.AnchorPoint = Vector2.new(1, 0)
-	card.Position = UDim2.new(1, cardWidth + 30, 0, topMargin)
-	card.Size = UDim2.new(0, cardWidth, 0, cardHeight)
-	card.BackgroundColor3 = Color3.fromRGB(16, 18, 24)
-	card.BackgroundTransparency = 0.14
-	card.BorderSizePixel = 0
-	card.Parent = screenGui
-
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 9)
-	corner.Parent = card
-
-	local stroke = Instance.new("UIStroke")
-	stroke.Thickness = 1.8
-	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	stroke.Color = Color3.fromRGB(255, 255, 255)
-	stroke.Parent = card
-
-	local rainbowGrad = Instance.new("UIGradient")
-	rainbowGrad.Color = ColorSequence.new({
-		ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 65, 65)),
-		ColorSequenceKeypoint.new(0.20, Color3.fromRGB(255, 190, 40)),
-		ColorSequenceKeypoint.new(0.40, Color3.fromRGB(70, 235, 110)),
-		ColorSequenceKeypoint.new(0.60, Color3.fromRGB(55, 185, 255)),
-		ColorSequenceKeypoint.new(0.80, Color3.fromRGB(175, 85, 255)),
-		ColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 65, 65)),
-	})
-	rainbowGrad.Parent = stroke
-
-	local titleLabel = Instance.new("TextLabel")
-	titleLabel.BackgroundTransparency = 1
-	titleLabel.Position = UDim2.new(0, 10, 0, 6)
-	titleLabel.Size = UDim2.new(1, -20, 0, 18)
-	titleLabel.Font = Enum.Font.GothamBold
-	titleLabel.TextSize = 13
-	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-	titleLabel.RichText = true
-	titleLabel.Text = string.format(
-		'<font color="#2ECC71">W</font><font color="#FFFFFF">at</font><font color="#FF8C1A">HUB</font><font color="#FFFFFF"> | </font><font color="%s">%s</font>',
-		statusColorHex,
-		statusLabel
-	)
-	titleLabel.Parent = card
-
-	local descLabel = Instance.new("TextLabel")
-	descLabel.BackgroundTransparency = 1
-	descLabel.Position = UDim2.new(0, 10, 0, 25)
-	descLabel.Size = UDim2.new(1, -20, 1, -30)
-	descLabel.Font = Enum.Font.Gotham
-	descLabel.TextSize = 12
-	descLabel.TextWrapped = true
-	descLabel.TextXAlignment = Enum.TextXAlignment.Left
-	descLabel.TextYAlignment = Enum.TextYAlignment.Top
-	descLabel.RichText = true
-	descLabel.Text = bodyRichText
-	descLabel.Parent = card
-
-	local rotConn
-	rotConn = RunService.RenderStepped:Connect(function(dt)
-		if not screenGui.Parent then
-			if rotConn then
-				rotConn:Disconnect()
+local StrToNumber = tonumber;
+local Byte = string.byte;
+local Char = string.char;
+local Sub = string.sub;
+local Subg = string.gsub;
+local Rep = string.rep;
+local Concat = table.concat;
+local Insert = table.insert;
+local LDExp = math.ldexp;
+local GetFEnv = getfenv or function()
+	return _ENV;
+end;
+local Setmetatable = setmetatable;
+local PCall = pcall;
+local Select = select;
+local Unpack = unpack or table.unpack;
+local ToNumber = tonumber;
+local function VMCall(ByteString, vmenv, ...)
+	local DIP = 1;
+	local repeatNext;
+	ByteString = Subg(Sub(ByteString, 5), "..", function(byte)
+		if (Byte(byte, 2) == 81) then
+			repeatNext = StrToNumber(Sub(byte, 1, 1));
+			return "";
+		else
+			local a = Char(StrToNumber(byte, 16));
+			if repeatNext then
+				local b = Rep(a, repeatNext);
+				repeatNext = nil;
+				return b;
+			else
+				return a;
 			end
-			return
 		end
-		rainbowGrad.Rotation = (rainbowGrad.Rotation + dt * 120) % 360
-	end)
-
-	local slideIn = TweenService:Create(
-		card,
-		TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
-		{ Position = UDim2.new(1, -rightMargin, 0, topMargin) }
-	)
-	slideIn:Play()
-
-	task.delay(duration or 3, function()
-		if rotConn then
-			rotConn:Disconnect()
+	end);
+	local function gBit(Bit, Start, End)
+		if End then
+			local Res = (Bit / (2 ^ (Start - 1))) % (2 ^ (((End - 1) - (Start - 1)) + 1));
+			return Res - (Res % 1);
+		else
+			local Plc = 2 ^ (Start - 1);
+			return (((Bit % (Plc + Plc)) >= Plc) and 1) or 0;
 		end
-		if not card or not card.Parent then
-			return
-		end
-		local slideOut = TweenService:Create(
-			card,
-			TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.In),
-			{ Position = UDim2.new(1, cardWidth + 30, 0, topMargin) }
-		)
-		slideOut:Play()
-		slideOut.Completed:Connect(function()
-			if screenGui and screenGui.Parent then
-				screenGui:Destroy()
+	end
+	local function gBits8()
+		local a = Byte(ByteString, DIP, DIP);
+		DIP = DIP + 1;
+		return a;
+	end
+	local function gBits16()
+		local a, b = Byte(ByteString, DIP, DIP + 2);
+		DIP = DIP + 2;
+		return (b * 256) + a;
+	end
+	local function gBits32()
+		local a, b, c, d = Byte(ByteString, DIP, DIP + 3);
+		DIP = DIP + 4;
+		return (d * 16777216) + (c * 65536) + (b * 256) + a;
+	end
+	local function gFloat()
+		local Left = gBits32();
+		local Right = gBits32();
+		local IsNormal = 1;
+		local Mantissa = (gBit(Right, 1, 20) * (2 ^ 32)) + Left;
+		local Exponent = gBit(Right, 21, 31);
+		local Sign = ((gBit(Right, 32) == 1) and -1) or 1;
+		if (Exponent == 0) then
+			if (Mantissa == 0) then
+				return Sign * 0;
+			else
+				Exponent = 1;
+				IsNormal = 0;
 			end
-		end)
-	end)
+		elseif (Exponent == 2047) then
+			return ((Mantissa == 0) and (Sign * (1 / 0))) or (Sign * NaN);
+		end
+		return LDExp(Sign, Exponent - 1023) * (IsNormal + (Mantissa / (2 ^ 52)));
+	end
+	local function gString(Len)
+		local Str;
+		if not Len then
+			Len = gBits32();
+			if (Len == 0) then
+				return "";
+			end
+		end
+		Str = Sub(ByteString, DIP, (DIP + Len) - 1);
+		DIP = DIP + Len;
+		local FStr = {};
+		for Idx = 1, #Str do
+			FStr[Idx] = Char(Byte(Sub(Str, Idx, Idx)));
+		end
+		return Concat(FStr);
+	end
+	local gInt = gBits32;
+	local function _R(...)
+		return {...}, Select("#", ...);
+	end
+	local function Deserialize()
+		local Instrs = {};
+		local Functions = {};
+		local Lines = {};
+		local Chunk = {Instrs,Functions,nil,Lines};
+		local ConstCount = gBits32();
+		local Consts = {};
+		for Idx = 1, ConstCount do
+			local Type = gBits8();
+			local Cons;
+			if (Type == 1) then
+				Cons = gBits8() ~= 0;
+			elseif (Type == 2) then
+				Cons = gFloat();
+			elseif (Type == 3) then
+				Cons = gString();
+			end
+			Consts[Idx] = Cons;
+		end
+		Chunk[3] = gBits8();
+		for Idx = 1, gBits32() do
+			local Descriptor = gBits8();
+			if (gBit(Descriptor, 1, 1) == 0) then
+				local Type = gBit(Descriptor, 2, 3);
+				local Mask = gBit(Descriptor, 4, 6);
+				local Inst = {gBits16(),gBits16(),nil,nil};
+				if (Type == 0) then
+					Inst[3] = gBits16();
+					Inst[4] = gBits16();
+				elseif (Type == 1) then
+					Inst[3] = gBits32();
+				elseif (Type == 2) then
+					Inst[3] = gBits32() - (2 ^ 16);
+				elseif (Type == 3) then
+					Inst[3] = gBits32() - (2 ^ 16);
+					Inst[4] = gBits16();
+				end
+				if (gBit(Mask, 1, 1) == 1) then
+					Inst[2] = Consts[Inst[2]];
+				end
+				if (gBit(Mask, 2, 2) == 1) then
+					Inst[3] = Consts[Inst[3]];
+				end
+				if (gBit(Mask, 3, 3) == 1) then
+					Inst[4] = Consts[Inst[4]];
+				end
+				Instrs[Idx] = Inst;
+			end
+		end
+		for Idx = 1, gBits32() do
+			Functions[Idx - 1] = Deserialize();
+		end
+		return Chunk;
+	end
+	local function Wrap(Chunk, Upvalues, Env)
+		local Instr = Chunk[1];
+		local Proto = Chunk[2];
+		local Params = Chunk[3];
+		return function(...)
+			local Instr = Instr;
+			local Proto = Proto;
+			local Params = Params;
+			local _R = _R;
+			local VIP = 1;
+			local Top = -1;
+			local Vararg = {};
+			local Args = {...};
+			local PCount = Select("#", ...) - 1;
+			local Lupvals = {};
+			local Stk = {};
+			for Idx = 0, PCount do
+				if (Idx >= Params) then
+					Vararg[Idx - Params] = Args[Idx + 1];
+				else
+					Stk[Idx] = Args[Idx + 1];
+				end
+			end
+			local Varargsz = (PCount - Params) + 1;
+			local Inst;
+			local Enum;
+			while true do
+				Inst = Instr[VIP];
+				Enum = Inst[1];
+				if (Enum <= 40) then
+					if (Enum <= 19) then
+						if (Enum <= 9) then
+							if (Enum <= 4) then
+								if (Enum <= 1) then
+									if (Enum == 0) then
+										local A = Inst[2];
+										local T = Stk[A];
+										local Offset = (Inst[4] - 1) * 50;
+										for Idx = A + 1, Top do
+											T[(Offset + Idx) - A] = Stk[Idx];
+										end
+									else
+										Stk[Inst[2]] = Inst[3];
+									end
+								elseif (Enum <= 2) then
+									Stk[Inst[2]][Inst[3]] = Inst[4];
+								elseif (Enum == 3) then
+									local A = Inst[2];
+									do
+										return Unpack(Stk, A, A + Inst[3]);
+									end
+								else
+									local A = Inst[2];
+									local Results, Limit = _R(Stk[A](Stk[A + 1]));
+									Top = (Limit + A) - 1;
+									local Edx = 0;
+									for Idx = A, Top do
+										Edx = Edx + 1;
+										Stk[Idx] = Results[Edx];
+									end
+								end
+							elseif (Enum <= 6) then
+								if (Enum > 5) then
+									local B = Inst[3];
+									local K = Stk[B];
+									for Idx = B + 1, Inst[4] do
+										K = K .. Stk[Idx];
+									end
+									Stk[Inst[2]] = K;
+								else
+									local A = Inst[2];
+									do
+										return Unpack(Stk, A, Top);
+									end
+								end
+							elseif (Enum <= 7) then
+								Stk[Inst[2]] = -Stk[Inst[3]];
+							elseif (Enum == 8) then
+								local NewProto = Proto[Inst[3]];
+								local NewUvals;
+								local Indexes = {};
+								NewUvals = Setmetatable({}, {__index=function(_, Key)
+									local Val = Indexes[Key];
+									return Val[1][Val[2]];
+								end,__newindex=function(_, Key, Value)
+									local Val = Indexes[Key];
+									Val[1][Val[2]] = Value;
+								end});
+								for Idx = 1, Inst[4] do
+									VIP = VIP + 1;
+									local Mvm = Instr[VIP];
+									if (Mvm[1] == 21) then
+										Indexes[Idx - 1] = {Stk,Mvm[3]};
+									else
+										Indexes[Idx - 1] = {Upvalues,Mvm[3]};
+									end
+									Lupvals[#Lupvals + 1] = Indexes;
+								end
+								Stk[Inst[2]] = Wrap(NewProto, NewUvals, Env);
+							else
+								local A = Inst[2];
+								Stk[A] = Stk[A](Stk[A + 1]);
+							end
+						elseif (Enum <= 14) then
+							if (Enum <= 11) then
+								if (Enum > 10) then
+									Stk[Inst[2]] = Upvalues[Inst[3]];
+								else
+									local A = Inst[2];
+									Stk[A](Unpack(Stk, A + 1, Inst[3]));
+								end
+							elseif (Enum <= 12) then
+								Stk[Inst[2]] = Stk[Inst[3]] % Inst[4];
+							elseif (Enum == 13) then
+								local A = Inst[2];
+								Stk[A] = Stk[A](Unpack(Stk, A + 1, Inst[3]));
+							else
+								local A = Inst[2];
+								local Results, Limit = _R(Stk[A](Unpack(Stk, A + 1, Inst[3])));
+								Top = (Limit + A) - 1;
+								local Edx = 0;
+								for Idx = A, Top do
+									Edx = Edx + 1;
+									Stk[Idx] = Results[Edx];
+								end
+							end
+						elseif (Enum <= 16) then
+							if (Enum > 15) then
+								local A = Inst[2];
+								local B = Stk[Inst[3]];
+								Stk[A + 1] = B;
+								Stk[A] = B[Inst[4]];
+							else
+								Stk[Inst[2]] = Stk[Inst[3]] + Inst[4];
+							end
+						elseif (Enum <= 17) then
+							Stk[Inst[2]] = Stk[Inst[3]][Stk[Inst[4]]];
+						elseif (Enum == 18) then
+							Stk[Inst[2]] = Stk[Inst[3]][Stk[Inst[4]]];
+						else
+							local B = Stk[Inst[4]];
+							if not B then
+								VIP = VIP + 1;
+							else
+								Stk[Inst[2]] = B;
+								VIP = Inst[3];
+							end
+						end
+					elseif (Enum <= 29) then
+						if (Enum <= 24) then
+							if (Enum <= 21) then
+								if (Enum > 20) then
+									Stk[Inst[2]] = Stk[Inst[3]];
+								else
+									Stk[Inst[2]] = Stk[Inst[3]] * Inst[4];
+								end
+							elseif (Enum <= 22) then
+								Stk[Inst[2]] = {};
+							elseif (Enum > 23) then
+								Stk[Inst[2]] = Wrap(Proto[Inst[3]], nil, Env);
+							else
+								for Idx = Inst[2], Inst[3] do
+									Stk[Idx] = nil;
+								end
+							end
+						elseif (Enum <= 26) then
+							if (Enum == 25) then
+								local A = Inst[2];
+								do
+									return Unpack(Stk, A, Top);
+								end
+							else
+								Stk[Inst[2]] = Stk[Inst[3]] + Stk[Inst[4]];
+							end
+						elseif (Enum <= 27) then
+							if (Stk[Inst[2]] ~= Inst[4]) then
+								VIP = VIP + 1;
+							else
+								VIP = Inst[3];
+							end
+						elseif (Enum == 28) then
+							do
+								return;
+							end
+						else
+							local A = Inst[2];
+							do
+								return Stk[A](Unpack(Stk, A + 1, Inst[3]));
+							end
+						end
+					elseif (Enum <= 34) then
+						if (Enum <= 31) then
+							if (Enum == 30) then
+								local A = Inst[2];
+								Stk[A](Unpack(Stk, A + 1, Top));
+							else
+								Stk[Inst[2]] = Wrap(Proto[Inst[3]], nil, Env);
+							end
+						elseif (Enum <= 32) then
+							VIP = Inst[3];
+						elseif (Enum > 33) then
+							Stk[Inst[2]] = {};
+						elseif (Stk[Inst[2]] == Inst[4]) then
+							VIP = VIP + 1;
+						else
+							VIP = Inst[3];
+						end
+					elseif (Enum <= 37) then
+						if (Enum <= 35) then
+							local A = Inst[2];
+							Stk[A] = Stk[A](Unpack(Stk, A + 1, Top));
+						elseif (Enum > 36) then
+							local NewProto = Proto[Inst[3]];
+							local NewUvals;
+							local Indexes = {};
+							NewUvals = Setmetatable({}, {__index=function(_, Key)
+								local Val = Indexes[Key];
+								return Val[1][Val[2]];
+							end,__newindex=function(_, Key, Value)
+								local Val = Indexes[Key];
+								Val[1][Val[2]] = Value;
+							end});
+							for Idx = 1, Inst[4] do
+								VIP = VIP + 1;
+								local Mvm = Instr[VIP];
+								if (Mvm[1] == 21) then
+									Indexes[Idx - 1] = {Stk,Mvm[3]};
+								else
+									Indexes[Idx - 1] = {Upvalues,Mvm[3]};
+								end
+								Lupvals[#Lupvals + 1] = Indexes;
+							end
+							Stk[Inst[2]] = Wrap(NewProto, NewUvals, Env);
+						else
+							Stk[Inst[2]] = -Stk[Inst[3]];
+						end
+					elseif (Enum <= 38) then
+						Stk[Inst[2]] = Stk[Inst[3]] * Inst[4];
+					elseif (Enum == 39) then
+						local A = Inst[2];
+						Stk[A](Unpack(Stk, A + 1, Inst[3]));
+					else
+						local A = Inst[2];
+						local Results, Limit = _R(Stk[A](Stk[A + 1]));
+						Top = (Limit + A) - 1;
+						local Edx = 0;
+						for Idx = A, Top do
+							Edx = Edx + 1;
+							Stk[Idx] = Results[Edx];
+						end
+					end
+				elseif (Enum <= 61) then
+					if (Enum <= 50) then
+						if (Enum <= 45) then
+							if (Enum <= 42) then
+								if (Enum > 41) then
+									Stk[Inst[2]][Inst[3]] = Inst[4];
+								elseif Stk[Inst[2]] then
+									VIP = VIP + 1;
+								else
+									VIP = Inst[3];
+								end
+							elseif (Enum <= 43) then
+								local A = Inst[2];
+								Stk[A] = Stk[A](Unpack(Stk, A + 1, Top));
+							elseif (Enum > 44) then
+								do
+									return Stk[Inst[2]];
+								end
+							else
+								Stk[Inst[2]][Inst[3]] = Stk[Inst[4]];
+							end
+						elseif (Enum <= 47) then
+							if (Enum == 46) then
+								local A = Inst[2];
+								Stk[A](Stk[A + 1]);
+							else
+								Stk[Inst[2]] = Stk[Inst[3]][Inst[4]];
+							end
+						elseif (Enum <= 48) then
+							if (Stk[Inst[2]] == Inst[4]) then
+								VIP = VIP + 1;
+							else
+								VIP = Inst[3];
+							end
+						elseif (Enum == 49) then
+							local A = Inst[2];
+							Stk[A] = Stk[A]();
+						else
+							VIP = Inst[3];
+						end
+					elseif (Enum <= 55) then
+						if (Enum <= 52) then
+							if (Enum > 51) then
+								local A = Inst[2];
+								local Results, Limit = _R(Stk[A](Unpack(Stk, A + 1, Top)));
+								Top = (Limit + A) - 1;
+								local Edx = 0;
+								for Idx = A, Top do
+									Edx = Edx + 1;
+									Stk[Idx] = Results[Edx];
+								end
+							elseif Stk[Inst[2]] then
+								VIP = VIP + 1;
+							else
+								VIP = Inst[3];
+							end
+						elseif (Enum <= 53) then
+							local A = Inst[2];
+							do
+								return Stk[A](Unpack(Stk, A + 1, Inst[3]));
+							end
+						elseif (Enum > 54) then
+							Stk[Inst[2]] = Stk[Inst[3]] % Inst[4];
+						elseif not Stk[Inst[2]] then
+							VIP = VIP + 1;
+						else
+							VIP = Inst[3];
+						end
+					elseif (Enum <= 58) then
+						if (Enum <= 56) then
+							Stk[Inst[2]] = Stk[Inst[3]] + Inst[4];
+						elseif (Enum == 57) then
+							for Idx = Inst[2], Inst[3] do
+								Stk[Idx] = nil;
+							end
+						else
+							Stk[Inst[2]] = Env[Inst[3]];
+						end
+					elseif (Enum <= 59) then
+						local A = Inst[2];
+						Stk[A](Stk[A + 1]);
+					elseif (Enum > 60) then
+						local B = Stk[Inst[4]];
+						if not B then
+							VIP = VIP + 1;
+						else
+							Stk[Inst[2]] = B;
+							VIP = Inst[3];
+						end
+					else
+						Stk[Inst[2]] = Stk[Inst[3]];
+					end
+				elseif (Enum <= 71) then
+					if (Enum <= 66) then
+						if (Enum <= 63) then
+							if (Enum > 62) then
+								do
+									return;
+								end
+							else
+								local A = Inst[2];
+								Stk[A] = Stk[A](Unpack(Stk, A + 1, Inst[3]));
+							end
+						elseif (Enum <= 64) then
+							Stk[Inst[2]] = Env[Inst[3]];
+						elseif (Enum > 65) then
+							local A = Inst[2];
+							local Results, Limit = _R(Stk[A](Unpack(Stk, A + 1, Top)));
+							Top = (Limit + A) - 1;
+							local Edx = 0;
+							for Idx = A, Top do
+								Edx = Edx + 1;
+								Stk[Idx] = Results[Edx];
+							end
+						elseif not Stk[Inst[2]] then
+							VIP = VIP + 1;
+						else
+							VIP = Inst[3];
+						end
+					elseif (Enum <= 68) then
+						if (Enum == 67) then
+							Stk[Inst[2]] = Stk[Inst[3]] + Stk[Inst[4]];
+						else
+							local A = Inst[2];
+							local B = Stk[Inst[3]];
+							Stk[A + 1] = B;
+							Stk[A] = B[Inst[4]];
+						end
+					elseif (Enum <= 69) then
+						local B = Inst[3];
+						local K = Stk[B];
+						for Idx = B + 1, Inst[4] do
+							K = K .. Stk[Idx];
+						end
+						Stk[Inst[2]] = K;
+					elseif (Enum == 70) then
+						if (Stk[Inst[2]] ~= Inst[4]) then
+							VIP = VIP + 1;
+						else
+							VIP = Inst[3];
+						end
+					else
+						do
+							return Stk[Inst[2]];
+						end
+					end
+				elseif (Enum <= 76) then
+					if (Enum <= 73) then
+						if (Enum == 72) then
+							local A = Inst[2];
+							Stk[A] = Stk[A](Stk[A + 1]);
+						else
+							local A = Inst[2];
+							local Results = {Stk[A](Stk[A + 1])};
+							local Edx = 0;
+							for Idx = A, Inst[4] do
+								Edx = Edx + 1;
+								Stk[Idx] = Results[Edx];
+							end
+						end
+					elseif (Enum <= 74) then
+						local A = Inst[2];
+						local T = Stk[A];
+						local Offset = (Inst[4] - 1) * 50;
+						for Idx = A + 1, Top do
+							T[(Offset + Idx) - A] = Stk[Idx];
+						end
+					elseif (Enum == 75) then
+						Stk[Inst[2]] = Upvalues[Inst[3]];
+					else
+						Stk[Inst[2]][Inst[3]] = Stk[Inst[4]];
+					end
+				elseif (Enum <= 79) then
+					if (Enum <= 77) then
+						local A = Inst[2];
+						local Results, Limit = _R(Stk[A](Unpack(Stk, A + 1, Inst[3])));
+						Top = (Limit + A) - 1;
+						local Edx = 0;
+						for Idx = A, Top do
+							Edx = Edx + 1;
+							Stk[Idx] = Results[Edx];
+						end
+					elseif (Enum > 78) then
+						Stk[Inst[2]] = Stk[Inst[3]][Inst[4]];
+					else
+						local A = Inst[2];
+						Stk[A](Unpack(Stk, A + 1, Top));
+					end
+				elseif (Enum <= 80) then
+					Stk[Inst[2]] = Inst[3];
+				elseif (Enum == 81) then
+					local A = Inst[2];
+					Stk[A] = Stk[A]();
+				else
+					local A = Inst[2];
+					local Results = {Stk[A](Stk[A + 1])};
+					local Edx = 0;
+					for Idx = A, Inst[4] do
+						Edx = Edx + 1;
+						Stk[Idx] = Results[Edx];
+					end
+				end
+				VIP = VIP + 1;
+			end
+		end;
+	end
+	return Wrap(Deserialize(), {}, vmenv)(...);
 end
-
-local placeId = game.PlaceId
-local entry = SCRIPTS_BY_PLACE_ID[placeId]
-local lobbyInfo = LOBBY_MESSAGES_BY_PLACE_ID[placeId]
-local playerName = Players.LocalPlayer and Players.LocalPlayer.Name or "Player"
-
-print(string.format("[%s %s] Memeriksa PlaceId: %s | Pengguna: %s", HUB_NAME, VERSION, tostring(placeId), playerName))
-
-if entry then
-	local supportMsg = string.format(
-		'<font color="#FFFFFF">Map disokong! Script </font><font color="#FFD43B">%s</font><font color="#FFFFFF"> sedang dimuatkan...</font>',
-		entry.Name
-	)
-	showCustomNotify("Support", "#2ECC71", supportMsg, 2.8)
-
-	local fetchOk, sourceCode = pcall(function()
-		return game:HttpGet(entry.Url)
-	end)
-
-	if not fetchOk or type(sourceCode) ~= "string" or sourceCode == "" then
-		warn(string.format("[%s] Gagal memuatkan skrip %s: %s", HUB_NAME, entry.Name, tostring(sourceCode)))
-		local errMsg = string.format(
-			'<font color="#FFFFFF">Gagal memuatkan script </font><font color="#FFD43B">%s</font><font color="#FFFFFF">.</font>',
-			entry.Name
-		)
-		showCustomNotify("Error", "#FF3B30", errMsg, 3.5)
-		return
-	end
-
-	local fn, compileErr = loadstring(sourceCode)
-	if not fn then
-		warn(string.format("[%s] Ralat sintaks pada %s: %s", HUB_NAME, entry.Name, tostring(compileErr)))
-		local synMsg = string.format(
-			'<font color="#FFFFFF">Ralat sintaks pada script </font><font color="#FFD43B">%s</font><font color="#FFFFFF">.</font>',
-			entry.Name
-		)
-		showCustomNotify("Syntax Error", "#FF3B30", synMsg, 3.5)
-		return
-	end
-
-	local runOk, runErr = pcall(fn)
-	if not runOk then
-		warn(string.format("[%s] Ralat semasa menjalankan %s: %s", HUB_NAME, entry.Name, tostring(runErr)))
-		local runMsg = string.format(
-			'<font color="#FFFFFF">Ralat semasa menjalankan </font><font color="#FFD43B">%s</font><font color="#FFFFFF">.</font>',
-			entry.Name
-		)
-		showCustomNotify("Runtime Error", "#FF3B30", runMsg, 3.5)
-	end
-elseif lobbyInfo then
-	showCustomNotify(lobbyInfo.Status, lobbyInfo.Color, lobbyInfo.Message, 4)
-	return
-else
-	local currentGameName = getCurrentGameName(placeId)
-	warn(string.format("[%s] Map tidak disokong: %s (PlaceId: %s)", HUB_NAME, currentGameName, tostring(placeId)))
-
-	local msg = string.format(
-		'<font color="#FFFFFF">Maaf, </font><font color="#2ECC71">W</font><font color="#FFFFFF">at</font><font color="#FF8C1A">HUB</font><font color="#FFFFFF"> belum buat script untuk </font><font color="#FFD43B">%s</font><font color="#FFFFFF">.</font>',
-		currentGameName
-	)
-
-	showCustomNotify("Unsupported", "#FF3B30", msg, 3.5)
-	return
-end
+return VMCall("LOL!433Q0003043Q0067616D65030A3Q004765745365727669636503073Q00506C6179657273030A3Q0053746172746572477569030C3Q0054772Q656E53657276696365030A3Q0052756E5365727669636503123Q004D61726B6574706C6163655365727669636503063Q0057617448554203043Q0076312E30024096449ACE4CD34203043Q004E616D65030F3Q004D616C616D2053616D61204179616D2Q033Q0055726C03563Q00682Q7470733A2Q2F7261772E67697468756275736572636F6E74656E742E636F6D2F5761745363726970742F536372697074732F726566732F68656164732F6D61696E2F4D616C616D53616D6152656D626F2E6C756102C0AF4A478981D042031B3Q004D616C616D2053616D61204179616D202D2043686170746572203203593Q00682Q7470733A2Q2F7261772E67697468756275736572636F6E74656E742E636F6D2F5761745363726970742F536372697074732F726566732F68656164732F6D61696E2F4D616C616D53616D6152656D626F4368322E6C756102C0D593CB6986D642030D3Q004E616D65205468656D20412Q6C03593Q00682Q7470733A2Q2F7261772E67697468756275736572636F6E74656E742E636F6D2F5761745363726970742F536372697074732F726566732F68656164732F6D61696E2F53656275746B616E53656D75614E616D612E6C756102C0024104F8F9D64203103Q004D616C616D2053616D61204E656E656B03563Q00682Q7470733A2Q2F7261772E67697468756275736572636F6E74656E742E636F6D2F5761745363726970742F536372697074732F726566732F68656164732F6D61696E2F4D616C616D53616D614E656E656B2E6C756102C0BD30BC19FFDE4203113Q004D616C616D2053616D61204B656D62617203573Q00682Q7470733A2Q2F7261772E67697468756275736572636F6E74656E742E636F6D2F5761745363726970742F536372697074732F726566732F68656164732F6D61696E2F4D616C616D53616D614B656D6261722E6C756102C06B0A8C7D4DDB4203063Q0053746174757303053Q004C6F2Q627903053Q00436F6C6F7203073Q00232Q464434334203073Q004D652Q73616765034C3Q003C666F6E7420636F6C6F723D22236Q46223E53696C616B616E206D6173756B206B652062757320646168756C7520756E74756B206D656D756C616B612Q6E79612E3C2F666F6E743E020047A77E3BBFD442024092FFC754B8D54203073Q00506C6163654964030B3Q004C6F63616C506C6179657203063Q00506C6179657203053Q007072696E7403063Q00737472696E6703063Q00666F726D6174032C3Q005B25732025735D204D656D6572696B736120506C61636549643A202573207C2050656E2Q67756E613A20257303083Q00746F737472696E6703823Q003C666F6E7420636F6C6F723D22236Q46223E4D6170206469736F6B6F6E672120536372697074203C2F666F6E743E3C666F6E7420636F6C6F723D22232Q4644343342223E25733C2F666F6E743E3C666F6E7420636F6C6F723D22236Q46223E20736564616E672064696D7561746B616E3Q2E3C2F666F6E743E03073Q0053752Q706F727403073Q002332452Q433731026Q66064003053Q007063612Q6C03043Q0074797065034Q0003043Q007761726E03213Q005B25735D20476167616C206D656D7561746B616E20736B7269702025733A20257303713Q003C666F6E7420636F6C6F723D22236Q46223E476167616C206D656D7561746B616E20736372697074203C2F666F6E743E3C666F6E7420636F6C6F723D22232Q4644343342223E25733C2F666F6E743E3C666F6E7420636F6C6F723D22236Q46223E2E3C2F666F6E743E03053Q00452Q726F7203073Q00232Q4633423330026Q000C40030A3Q006C6F6164737472696E67031E3Q005B25735D2052616C61742073696E74616B7320706164612025733A20257303743Q003C666F6E7420636F6C6F723D22236Q46223E52616C61742073696E74616B73207061646120736372697074203C2F666F6E743E3C666F6E7420636F6C6F723D22232Q4644343342223E25733C2F666F6E743E3C666F6E7420636F6C6F723D22236Q46223E2E3C2F666F6E743E030C3Q0053796E74617820452Q726F7203243Q005B25735D2052616C61742073656D617361206D656E6A616C616E6B616E2025733A20257303733Q003C666F6E7420636F6C6F723D22236Q46223E52616C61742073656D617361206D656E6A616C616E6B616E203C2F666F6E743E3C666F6E7420636F6C6F723D22232Q4644343342223E25733C2F666F6E743E3C666F6E7420636F6C6F723D22236Q46223E2E3C2F666F6E743E030D3Q0052756E74696D6520452Q726F72026Q00104003293Q005B25735D204D617020746964616B206469736F6B6F6E673A2025732028506C61636549643A2025732903F33Q003C666F6E7420636F6C6F723D22236Q46223E4D2Q61662C203C2F666F6E743E3C666F6E7420636F6C6F723D222332452Q433731223E573C2F666F6E743E3C666F6E7420636F6C6F723D22236Q46223E61743C2F666F6E743E3C666F6E7420636F6C6F723D22232Q4638433141223E4855423C2F666F6E743E3C666F6E7420636F6C6F723D22236Q46223E2062656C756D20627561742073637269707420756E74756B203C2F666F6E743E3C666F6E7420636F6C6F723D22232Q4644343342223E25733C2F666F6E743E3C666F6E7420636F6C6F723D22236Q46223E2E3C2F666F6E743E030B3Q00556E73752Q706F7274656400EB3Q00123A3Q00013Q0020105Q0002001201000200034Q003E3Q0002000200123A000100013Q002010000100010002001201000300044Q003E00010003000200123A000200013Q002010000200020002001201000400054Q003E00020004000200123A000300013Q002010000300030002001201000500064Q003E00030005000200123A000400013Q002010000400040002001201000600074Q003E000400060002001201000500083Q001201000600094Q001600073Q00052Q001600083Q00020030020008000B000C0030020008000D000E00104C0007000A00082Q001600083Q00020030020008000B00100030020008000D001100104C0007000F00082Q001600083Q00020030020008000B00130030020008000D001400104C0007001200082Q001600083Q00020030020008000B00160030020008000D001700104C0007001500082Q001600083Q00020030020008000B00190030020008000D001A00104C0007001800082Q001600083Q00032Q001600093Q00030030020009001C001D0030020009001E001F00300200090020002100104C0008001B00092Q001600093Q00030030020009001C001D0030020009001E001F00300200090020002100104C0008002200092Q001600093Q00030030020009001C001D0030020009001E001F00300200090020002100104C00080023000900062500093Q000100012Q00153Q00043Q000625000A0001000100012Q00157Q000625000B0002000100052Q00153Q000A4Q00153Q00014Q00153Q00054Q00153Q00034Q00153Q00023Q00123A000C00013Q00202F000C000C00242Q0012000D0007000C2Q0012000E0008000C00202F000F3Q0025000629000F005000013Q0004203Q0050000100202F000F3Q002500202F000F000F000B000641000F0051000100010004203Q00510001001201000F00263Q00123A001000273Q00123A001100283Q00202F0011001100290012010012002A4Q003C001300054Q003C001400063Q00123A0015002B4Q003C0016000C4Q00480015000200022Q003C0016000F4Q004D001100164Q004E00103Q0001000629000D00C600013Q0004203Q00C6000100123A001000283Q00202F0010001000290012010011002C3Q00202F0012000D000B2Q003E0010001200022Q003C0011000B3Q0012010012002D3Q0012010013002E4Q003C001400103Q0012010015002F4Q000A00110015000100123A001100303Q00062500120003000100012Q00153Q000D4Q00490011000200120006290011007700013Q0004203Q0077000100123A001300314Q003C001400124Q004800130002000200262100130077000100280004203Q007700010026210012008E000100320004203Q008E000100123A001300333Q00123A001400283Q00202F001400140029001201001500344Q003C001600053Q00202F0017000D000B00123A0018002B4Q003C001900124Q0028001800194Q004200146Q004E00133Q000100123A001300283Q00202F001300130029001201001400353Q00202F0015000D000B2Q003E0013001500022Q003C0014000B3Q001201001500363Q001201001600374Q003C001700133Q001201001800384Q000A0014001800012Q001C3Q00013Q00123A001300394Q003C001400124Q0049001300020014000641001300AA000100010004203Q00AA000100123A001500333Q00123A001600283Q00202F0016001600290012010017003A4Q003C001800053Q00202F0019000D000B00123A001A002B4Q003C001B00144Q0028001A001B4Q004200166Q004E00153Q000100123A001500283Q00202F0015001500290012010016003B3Q00202F0017000D000B2Q003E0015001700022Q003C0016000B3Q0012010017003C3Q001201001800374Q003C001900153Q001201001A00384Q000A0016001A00012Q001C3Q00013Q00123A001500304Q003C001600134Q0049001500020016000641001500EA000100010004203Q00EA000100123A001700333Q00123A001800283Q00202F0018001800290012010019003D4Q003C001A00053Q00202F001B000D000B00123A001C002B4Q003C001D00164Q0028001C001D4Q004200186Q004E00173Q000100123A001700283Q00202F0017001700290012010018003E3Q00202F0019000D000B2Q003E0017001900022Q003C0018000B3Q0012010019003F3Q001201001A00374Q003C001B00173Q001201001C00384Q000A0018001C00010004203Q00EA0001000629000E00D000013Q0004203Q00D000012Q003C0010000B3Q00202F0011000E001C00202F0012000E001E00202F0013000E0020001201001400404Q000A0010001400012Q001C3Q00013Q0004203Q00EA00012Q003C001000094Q003C0011000C4Q004800100002000200123A001100333Q00123A001200283Q00202F001200120029001201001300414Q003C001400054Q003C001500103Q00123A0016002B4Q003C0017000C4Q0028001600174Q004200126Q004E00113Q000100123A001100283Q00202F001100110029001201001200424Q003C001300104Q003E0011001300022Q003C0012000B3Q001201001300433Q001201001400374Q003C001500113Q001201001600384Q000A0012001600012Q001C3Q00014Q001C3Q00013Q00043Q00093Q0003053Q007063612Q6C03043Q007479706503043Q004E616D6503063Q00737472696E67034Q0003043Q0067616D6503063Q00526F626C6F7803063Q00506C6163652003083Q00746F737472696E6701293Q00123A000100013Q00062500023Q000100022Q000B8Q00158Q00490001000200020006290001001300013Q0004203Q001300010006290002001300013Q0004203Q0013000100123A000300023Q00202F0004000200032Q004800030002000200262100030013000100040004203Q0013000100202F00030002000300264600030013000100050004203Q0013000100202F0003000200032Q002D000300023Q00123A000300063Q00202F0003000300030006290003002200013Q0004203Q0022000100123A000300063Q00202F00030003000300264600030022000100050004203Q0022000100123A000300063Q00202F00030003000300264600030022000100070004203Q0022000100123A000300063Q00202F0003000300032Q002D000300023Q001201000300083Q00123A000400094Q003C00056Q00480004000200022Q00060003000300042Q002D000300024Q001C3Q00013Q00013Q00043Q0003133Q0047657450726F64756374496E666F4173796E6303043Q00456E756D03083Q00496E666F5479706503053Q00412Q73657400094Q004B7Q0020105Q00012Q004B000200013Q00123A000300023Q00202F00030003000300202F0003000300042Q00353Q00034Q00058Q001C3Q00017Q00043Q00030B3Q004C6F63616C506C6179657203153Q0046696E6446697273744368696C644F66436C612Q7303093Q00506C6179657247756903053Q007063612Q6C00154Q004B7Q00202F5Q00010006293Q000A00013Q0004203Q000A000100201000013Q0002001201000300034Q003E0001000300020006290001000A00013Q0004203Q000A00012Q002D000100023Q00123A000100043Q00021800026Q00490001000200020006290001001200013Q0004203Q001200010006290002001200013Q0004203Q001200012Q002D000200024Q0039000300034Q002D000300024Q001C3Q00013Q00013Q00033Q0003043Q0067616D65030A3Q004765745365727669636503073Q00436F726547756900063Q00123A3Q00013Q0020105Q0002001201000200034Q00353Q00024Q00058Q001C3Q00017Q00663Q0003053Q007063612Q6C030E3Q0046696E6446697273744368696C6403133Q005761744855425F437573746F6D4E6F7469667903073Q0044657374726F79025Q00607340026Q005040026Q002C4003083Q00496E7374616E63652Q033Q006E657703093Q005363722Q656E47756903043Q004E616D65030C3Q0052657365744F6E537061776E0100030E3Q005A496E6465784265686176696F7203043Q00456E756D03073Q005369626C696E67030C3Q00446973706C61794F72646572024Q007E842E4103063Q00506172656E7403053Q004672616D6503043Q0043617264030B3Q00416E63686F72506F696E7403073Q00566563746F7232026Q00F03F028Q0003083Q00506F736974696F6E03053Q005544696D32026Q003E4003043Q0053697A6503103Q004261636B67726F756E64436F6C6F723303063Q00436F6C6F723303073Q0066726F6D524742026Q003040026Q003240026Q00384003163Q004261636B67726F756E645472616E73706172656E637902EC51B81E85EBC13F030F3Q00426F7264657253697A65506978656C03083Q005549436F726E6572030C3Q00436F726E657252616469757303043Q005544696D026Q00224003083Q0055495374726F6B6503093Q00546869636B6E652Q7302CD5QCCFC3F030F3Q00412Q706C795374726F6B654D6F646503063Q00426F7264657203053Q00436F6C6F72025Q00E06F40030A3Q0055494772616469656E74030D3Q00436F6C6F7253657175656E636503153Q00436F6C6F7253657175656E63654B6579706F696E74025Q00405040029A5Q99C93F025Q00C06740026Q004440029A5Q99D93F025Q00805140025Q00606D40025Q00805B40026Q33E33F025Q00804B40025Q00206740029A5Q99E93F025Q00E06540025Q0040554003093Q00546578744C6162656C026Q002440026Q001840026Q0034C003043Q00466F6E74030A3Q00476F7468616D426F6C6403083Q005465787453697A65026Q002A40030E3Q005465787458416C69676E6D656E7403043Q004C65667403083Q0052696368546578742Q0103043Q005465787403063Q00737472696E6703063Q00666F726D617403973Q003C666F6E7420636F6C6F723D222332452Q433731223E573C2F666F6E743E3C666F6E7420636F6C6F723D22236Q46223E61743C2F666F6E743E3C666F6E7420636F6C6F723D22232Q4638433141223E4855423C2F666F6E743E3C666F6E7420636F6C6F723D22236Q46223E207C203C2F666F6E743E3C666F6E7420636F6C6F723D222573223E25733C2F666F6E743E026Q003940026Q003EC003063Q00476F7468616D026Q002840030B3Q00546578745772612Q706564030E3Q005465787459416C69676E6D656E742Q033Q00546F70030D3Q0052656E6465725374652Q70656403073Q00436F2Q6E65637403063Q0043726561746503093Q0054772Q656E496E666F026Q00D03F030B3Q00456173696E675374796C6503053Q005175696E74030F3Q00456173696E67446972656374696F6E2Q033Q004F757403043Q00506C617903043Q007461736B03053Q0064656C6179026Q000840042A013Q004B00046Q00310004000100020006410004000D000100010004203Q000D000100123A000500013Q00062500063Q000100052Q000B3Q00014Q000B3Q00024Q00158Q00153Q00024Q00153Q00034Q002E0005000200012Q001C3Q00013Q002010000500040002001201000700034Q003E0005000700020006290005001400013Q0004203Q001400010020100006000500042Q002E000600020001001201000600053Q001201000700063Q001201000800073Q001201000900073Q00123A000A00083Q00202F000A000A0009001201000B000A4Q0048000A00020002003002000A000B0003003002000A000C000D00123A000B000F3Q00202F000B000B000E00202F000B000B001000104C000A000E000B003002000A0011001200104C000A0013000400123A000B00083Q00202F000B000B0009001201000C00144Q0048000B00020002003002000B000B001500123A000C00173Q00202F000C000C0009001201000D00183Q001201000E00194Q003E000C000E000200104C000B0016000C00123A000C001B3Q00202F000C000C0009001201000D00183Q00200F000E0006001C001201000F00194Q003C001000084Q003E000C0010000200104C000B001A000C00123A000C001B3Q00202F000C000C0009001201000D00194Q003C000E00063Q001201000F00194Q003C001000074Q003E000C0010000200104C000B001D000C00123A000C001F3Q00202F000C000C0020001201000D00213Q001201000E00223Q001201000F00234Q003E000C000F000200104C000B001E000C003002000B00240025003002000B0026001900104C000B0013000A00123A000C00083Q00202F000C000C0009001201000D00274Q0048000C0002000200123A000D00293Q00202F000D000D0009001201000E00193Q001201000F002A4Q003E000D000F000200104C000C0028000D00104C000C0013000B00123A000D00083Q00202F000D000D0009001201000E002B4Q0048000D00020002003002000D002C002D00123A000E000F3Q00202F000E000E002E00202F000E000E002F00104C000D002E000E00123A000E001F3Q00202F000E000E0020001201000F00313Q001201001000313Q001201001100314Q003E000E0011000200104C000D0030000E00104C000D0013000B00123A000E00083Q00202F000E000E0009001201000F00324Q0048000E0002000200123A000F00333Q00202F000F000F00092Q0016001000053Q00123A001100343Q00202F001100110009001201001200193Q00123A0013001F3Q00202F001300130020001201001400313Q001201001500353Q001201001600354Q004D001300164Q002300113Q000200123A001200343Q00202F001200120009001201001300363Q00123A0014001F3Q00202F001400140020001201001500313Q001201001600373Q001201001700384Q004D001400174Q002300123Q000200123A001300343Q00202F001300130009001201001400393Q00123A0015001F3Q00202F0015001500200012010016003A3Q0012010017003B3Q0012010018003C4Q004D001500184Q002300133Q000200123A001400343Q00202F0014001400090012010015003D3Q00123A0016001F3Q00202F0016001600200012010017003E3Q0012010018003F3Q001201001900314Q004D001600194Q002300143Q000200123A001500343Q00202F001500150009001201001600403Q00123A0017001F3Q00202F001700170020001201001800413Q001201001900423Q001201001A00314Q004D0017001A4Q002300153Q000200123A001600343Q00202F001600160009001201001700183Q00123A0018001F3Q00202F001800180020001201001900313Q001201001A00353Q001201001B00354Q004D0018001B4Q004200168Q00103Q00012Q0048000F0002000200104C000E0030000F00104C000E0013000D00123A000F00083Q00202F000F000F0009001201001000434Q0048000F00020002003002000F0024001800123A0010001B3Q00202F001000100009001201001100193Q001201001200443Q001201001300193Q001201001400454Q003E00100014000200104C000F001A001000123A0010001B3Q00202F001000100009001201001100183Q001201001200463Q001201001300193Q001201001400224Q003E00100014000200104C000F001D001000123A0010000F3Q00202F00100010004700202F00100010004800104C000F00470010003002000F0049004A00123A0010000F3Q00202F00100010004B00202F00100010004C00104C000F004B0010003002000F004D004E00123A001000503Q00202F001000100051001201001100524Q003C001200014Q003C00136Q003E00100013000200104C000F004F001000104C000F0013000B00123A001000083Q00202F001000100009001201001100434Q004800100002000200300200100024001800123A0011001B3Q00202F001100110009001201001200193Q001201001300443Q001201001400193Q001201001500534Q003E00110015000200104C0010001A001100123A0011001B3Q00202F001100110009001201001200183Q001201001300463Q001201001400183Q001201001500544Q003E00110015000200104C0010001D001100123A0011000F3Q00202F00110011004700202F00110011005500104C00100047001100300200100049005600300200100057004E00123A0011000F3Q00202F00110011004B00202F00110011004C00104C0010004B001100123A0011000F3Q00202F00110011005800202F00110011005900104C0010005800110030020010004D004E00104C0010004F000200104C00100013000B2Q0039001100114Q004B001200033Q00202F00120012005A00201000120012005B00062500140001000100032Q00153Q000A4Q00153Q00114Q00153Q000E4Q003E0012001400022Q003C001100124Q004B001200043Q00201000120012005C2Q003C0014000B3Q00123A0015005D3Q00202F0015001500090012010016005E3Q00123A0017000F3Q00202F00170017005F00202F00170017006000123A0018000F3Q00202F00180018006100202F0018001800622Q003E0015001800022Q001600163Q000100123A0017001B3Q00202F001700170009001201001800184Q0024001900093Q001201001A00194Q003C001B00084Q003E0017001B000200104C0016001A00172Q003E0012001600020020100013001200632Q002E00130002000100123A001300643Q00202F00130013006500063D001400212Q0100030004203Q00212Q01001201001400663Q00062500150002000100062Q00153Q00114Q00153Q000B4Q000B3Q00044Q00153Q00064Q00153Q00084Q00153Q000A4Q000A0013001500012Q001C3Q00013Q00033Q000A3Q0003073Q00536574436F726503103Q0053656E644E6F74696669636174696F6E03053Q005469746C652Q033Q00207C2003043Q005465787403043Q006773756203073Q003C5B5E3E5D2B3E034Q0003083Q004475726174696F6E026Q00084000164Q004B7Q0020105Q0001001201000200024Q001600033Q00032Q004B000400013Q001201000500044Q004B000600024Q000600040004000600104C0003000300042Q004B000400033Q002010000400040006001201000600073Q001201000700084Q003E00040007000200104C0003000500042Q004B000400043Q00064100040013000100010004203Q001300010012010004000A3Q00104C0003000900042Q000A3Q000300012Q001C3Q00017Q00053Q0003063Q00506172656E74030A3Q00446973636F2Q6E65637403083Q00526F746174696F6E026Q005E40025Q0080764001134Q004B00015Q00202F0001000100010006410001000B000100010004203Q000B00012Q004B000100013Q0006290001000A00013Q0004203Q000A00012Q004B000100013Q0020100001000100022Q002E0001000200012Q001C3Q00014Q004B000100024Q004B000200023Q00202F00020002000300201400033Q00042Q004300020002000300203700020002000500104C0001000300022Q001C3Q00017Q00133Q00030A3Q00446973636F2Q6E65637403063Q00506172656E7403063Q0043726561746503093Q0054772Q656E496E666F2Q033Q006E657702295C8FC2F528CC3F03043Q00456E756D030B3Q00456173696E675374796C6503053Q005175696E74030F3Q00456173696E67446972656374696F6E03023Q00496E03083Q00506F736974696F6E03053Q005544696D32026Q00F03F026Q003E40028Q0003043Q00506C617903093Q00436F6D706C6574656403073Q00436F2Q6E656374002E4Q004B7Q0006293Q000600013Q0004203Q000600012Q004B7Q0020105Q00012Q002E3Q000200012Q004B3Q00013Q0006293Q000D00013Q0004203Q000D00012Q004B3Q00013Q00202F5Q00020006413Q000E000100010004203Q000E00012Q001C3Q00014Q004B3Q00023Q0020105Q00032Q004B000200013Q00123A000300043Q00202F000300030005001201000400063Q00123A000500073Q00202F00050005000800202F00050005000900123A000600073Q00202F00060006000A00202F00060006000B2Q003E0003000600022Q001600043Q000100123A0005000D3Q00202F0005000500050012010006000E4Q004B000700033Q00200F00070007000F001201000800104Q004B000900044Q003E00050009000200104C0004000C00052Q003E3Q0004000200201000013Q00112Q002E00010002000100202F00013Q001200201000010001001300062500033Q000100012Q000B3Q00054Q000A0001000300012Q001C3Q00013Q00013Q00023Q0003063Q00506172656E7403073Q0044657374726F79000B4Q004B7Q0006293Q000A00013Q0004203Q000A00012Q004B7Q00202F5Q00010006293Q000A00013Q0004203Q000A00012Q004B7Q0020105Q00022Q002E3Q000200012Q001C3Q00017Q00033Q0003043Q0067616D6503073Q00482Q74704765742Q033Q0055726C00073Q00123A3Q00013Q0020105Q00022Q004B00025Q00202F0002000200032Q00353Q00024Q00058Q001C3Q00017Q00", GetFEnv(), ...);
