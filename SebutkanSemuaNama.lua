@@ -2929,6 +2929,12 @@ local CategoryAlias = {
     ["Winter Things"] = "Hal tentang Musim Dingin",
 }
 
+-- Lowercase lookup untuk case-insensitive alias matching
+local CategoryAliasLower = {}
+for k, v in pairs(CategoryAlias) do
+    CategoryAliasLower[string.lower(k)] = v
+end
+
 
 local Theme = {
     Bg = Color3.fromRGB(14, 17, 26),
@@ -3823,7 +3829,7 @@ local function scan_raw_category()
                     local txt = clean_text(v.Text)
                     if txt ~= "" and #txt <= 60 then
                         -- Resolve alias: kalau English, tukar ke Indonesia
-                        local resolved = CategoryAlias[v.Text] or CategoryAlias[txt] or nil
+                        local resolved = CategoryAlias[v.Text] or CategoryAliasLower[txt] or nil
                         local search_txt = txt
 
                         for cat, _ in pairs(WordBank) do
@@ -3833,7 +3839,10 @@ local function scan_raw_category()
                             local alias_match = resolved and string.lower(resolved) == low_cat
                             if direct_match or alias_match then
                                 local target_cat = alias_match and resolved or cat
-                                local s = score_roll_or_banner(v, target_cat)
+                                -- Kalau alias (English), score guna text asal dari screen
+                                -- supaya score_roll_or_banner boleh match cleaned text dengan betul
+                                local score_label = alias_match and txt or target_cat
+                                local s = score_roll_or_banner(v, score_label)
                                 if s > best_score then
                                     best_score = s
                                     best_cat = target_cat
