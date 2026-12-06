@@ -3305,7 +3305,7 @@ local unlock_key_btn = Instance.new("TextButton")
 unlock_key_btn.Size = UDim2.new(1, -12, 0, 26)
 unlock_key_btn.Position = UDim2.fromOffset(6, 80)
 unlock_key_btn.BackgroundColor3 = Theme.Green
-unlock_key_btn.Text = "Aktifkan Key WatVIP"
+unlock_key_btn.Text = "Activate WatVIP Key"
 unlock_key_btn.TextColor3 = Theme.Text
 unlock_key_btn.Font = Enum.Font.GothamBold
 unlock_key_btn.TextSize = 9
@@ -3351,7 +3351,7 @@ local free_cat_caption = Instance.new("TextLabel")
 free_cat_caption.Size = UDim2.new(1, -12, 0, 14)
 free_cat_caption.Position = UDim2.fromOffset(6, 4)
 free_cat_caption.BackgroundTransparency = 1
-free_cat_caption.Text = "Locked Category: (🎖️WATFREE • MAKS 20 KATA)"
+free_cat_caption.Text = "Locked Category: (🎖️WATFREE • MAKS 20 WORD)"
 free_cat_caption.TextColor3 = Theme.Orange
 free_cat_caption.Font = Enum.Font.GothamBold
 free_cat_caption.TextSize = 8
@@ -3381,7 +3381,7 @@ local free_preview_label = Instance.new("TextLabel")
 free_preview_label.Size = UDim2.new(1, -12, 1, 0)
 free_preview_label.Position = UDim2.fromOffset(6, 0)
 free_preview_label.BackgroundTransparency = 1
-free_preview_label.Text = "Kata Berikutnya: -"
+free_preview_label.Text = "Next Word: -"
 free_preview_label.TextColor3 = Theme.Text
 free_preview_label.Font = Enum.Font.GothamBold
 free_preview_label.TextSize = 10
@@ -3393,7 +3393,7 @@ local free_next_btn = Instance.new("TextButton")
 free_next_btn.Size = UDim2.new(1, 0, 0, 30)
 free_next_btn.Position = UDim2.fromOffset(0, 102)
 free_next_btn.BackgroundColor3 = Theme.Orange
-free_next_btn.Text = "Next Kata (0/10) • Tulis dan Kirim Manual"
+free_next_btn.Text = "Next Word (0/20) • Write and Send Manually"
 free_next_btn.TextColor3 = Theme.Text
 free_next_btn.Font = Enum.Font.GothamBold
 free_next_btn.TextSize = 8
@@ -3415,7 +3415,7 @@ local free_status_bar = Instance.new("TextLabel")
 free_status_bar.Size = UDim2.new(1, 0, 0, 28)
 free_status_bar.Position = UDim2.fromOffset(0, 194)
 free_status_bar.BackgroundColor3 = Theme.Row
-free_status_bar.Text = "Status: Klik Next Kata lalu tulis & kirim manual"
+free_status_bar.Text = "Status: Click Next Word, then write and send manually"
 free_status_bar.TextColor3 = Theme.Muted
 free_status_bar.Font = Enum.Font.Gotham
 free_status_bar.TextSize = 8
@@ -3618,7 +3618,7 @@ unlock_key_btn.Activated:Connect(function()
         unlock_key_btn.BackgroundColor3 = Theme.Red
         task.delay(1.5, function()
             if unlock_key_btn and unlock_key_btn.Parent and not is_vip_unlocked then
-                unlock_key_btn.Text = "Aktifkan Key WatVIP"
+                unlock_key_btn.Text = "Activate WatVIP Key"
                 unlock_key_btn.BackgroundColor3 = Theme.Green
             end
         end)
@@ -4056,7 +4056,7 @@ local function vip_submit_answer(word)
     -- FireServer (primary — works on mobile & PC, bypass UI terus ke server)
     if _submit_remote then
         pcall(function() _submit_remote:FireServer(word) end)
-        set_vip_status("Kirim: " .. word, Theme.Green)
+        set_vip_status("Send: " .. word, Theme.Green)
         task.delay(0.15, function() vip_submitting = false end)
         return true
     end
@@ -4098,9 +4098,9 @@ vip_ans_btn.Activated:Connect(function()
         vip_ans_btn.BackgroundColor3 = Theme.Green
         vip_ans_btn.Text = "Auto Answe: ON"
         if vip_current_cat and vip_finished_cats[vip_current_cat] then
-            set_vip_status("Selesai: Kata kategori habis", Theme.Muted)
+            set_vip_status("Completed: All words in this category have been used", Theme.Muted)
         else
-            set_vip_status("Auto Answer aktif", Theme.Green)
+            set_vip_status("Auto Answer ON", Theme.Green)
         end
     else
         vip_ans_btn.BackgroundColor3 = Theme.Red
@@ -4131,8 +4131,8 @@ local function refresh_free_ui()
     if not free_current_cat then
         free_cat_value.Text = "Waiting..."
         free_cat_value.TextColor3 = Theme.Gold
-        free_preview_label.Text = "Kata Berikutnya: -"
-        free_next_btn.Text = "Next Kata (0/" .. WATFREE_MAX_WORDS .. ") • Tulis dan Kirim Manual"
+        free_preview_label.Text = "Next Word: -"
+        free_next_btn.Text = "Next Word (0/" .. WATFREE_MAX_WORDS .. ") • Write and Send Manually"
         return
     end
 
@@ -4140,12 +4140,12 @@ local function refresh_free_ui()
     free_cat_value.TextColor3 = Theme.Orange
 
     local count = free_copied_count[free_current_cat] or 0
-    free_next_btn.Text = "Next Kata (" .. count .. "/" .. WATFREE_MAX_WORDS .. ") • Tulis dan Kirim Manual"
+    free_next_btn.Text = "Next Word (" .. count .. "/" .. WATFREE_MAX_WORDS .. ") • Write and Send Manually"
 
     if count >= WATFREE_MAX_WORDS then
-        free_preview_label.Text = "Limit 10 kata tercapai (Ambil Key di Tab Info)"
+        free_preview_label.Text = "20-Word Limit Reached"
         free_preview_label.TextColor3 = Theme.Gold
-        set_free_status("Batas 10 kata WatFREE tercapai", Theme.Gold)
+        set_free_status("WatFREE 20-Word Limit Reached", Theme.Gold)
         return
     end
 
@@ -4166,10 +4166,10 @@ local function refresh_free_ui()
     end
 
     if preview_word then
-        free_preview_label.Text = "Kata Berikutnya: " .. preview_word
+        free_preview_label.Text = "Next Word: " .. preview_word
         free_preview_label.TextColor3 = Theme.Text
     else
-        free_preview_label.Text = "Kata kategori habis"
+        free_preview_label.Text = "Category Words Exhausted"
         free_preview_label.TextColor3 = Theme.Muted
     end
 end
@@ -4209,13 +4209,13 @@ free_next_btn.Activated:Connect(function()
 
     local count = free_copied_count[free_current_cat] or 0
     if count >= WATFREE_MAX_WORDS then
-        set_free_status("Maksimal 20 kata/kategori untuk WatFREE", Theme.Gold)
+        set_free_status("Maximum of 20 words per category for WatFREE", Theme.Gold)
         return
     end
 
     local pool = WordBank[free_current_cat]
     if not pool or #pool == 0 then
-        set_free_status("Kata kategori tidak tersedia", Theme.Muted)
+        set_free_status("Category Words Unavailable", Theme.Muted)
         return
     end
 
@@ -4235,7 +4235,7 @@ free_next_btn.Activated:Connect(function()
     end
 
     if not picked_word then
-        set_free_status("Semua kata kategori sudah dipakai", Theme.Muted)
+        set_free_status("All words in this category have already been used", Theme.Muted)
         return
     end
 
@@ -4243,8 +4243,8 @@ free_next_btn.Activated:Connect(function()
     free_copied_words[free_current_cat][clean_text(picked_word)] = true
     free_copied_count[free_current_cat] = count + 1
     free_preview_label.Text = "Kata Dipilih: " .. picked_word
-    set_free_status("Kata: " .. picked_word .. " (Tulis & kirim manual)", Theme.Green)
-    free_next_btn.Text = "Next Kata (" .. free_copied_count[free_current_cat] .. "/" .. WATFREE_MAX_WORDS .. ") • Tulis dan Kirim Manual"
+    set_free_status("Kata: " .. picked_word .. " (Write & Send Manually)", Theme.Green)
+    free_next_btn.Text = "Next Word (" .. free_copied_count[free_current_cat] .. "/" .. WATFREE_MAX_WORDS .. ") • Write and Send Manually"
 end)
 
 -- ==========================================
@@ -4269,7 +4269,7 @@ task.spawn(function()
                     elseif active_tab == "vip" and is_vip_unlocked then
                         vip_cat_value.Text = vip_candidate_cat
                         vip_cat_value.TextColor3 = Theme.Gold
-                        set_vip_status("Mengacak: " .. vip_candidate_cat, Theme.Gold)
+                        set_vip_status("Shuffling: " .. vip_candidate_cat, Theme.Gold)
                     end
                 elseif raw == vip_current_cat then
                     vip_switch_ticks = 0
@@ -4310,7 +4310,7 @@ task.spawn(function()
                     elseif active_tab == "free" then
                         free_cat_value.Text = free_candidate_cat
                         free_cat_value.TextColor3 = Theme.Gold
-                        set_free_status("Mengacak: " .. free_candidate_cat, Theme.Gold)
+                        set_free_status("Shuffling: " .. free_candidate_cat, Theme.Gold)
                     end
                 elseif raw == free_current_cat then
                     free_switch_ticks = 0
@@ -4351,13 +4351,13 @@ task.spawn(function()
 
             if vip_current_cat then
                 if vip_finished_cats[vip_current_cat] then
-                    set_vip_status("Selesai: Kata kategori habis", Theme.Muted)
+                    set_vip_status("Completed: Category words exhausted.", Theme.Muted)
                 else
                     local word = vip_pick_next_word(vip_current_cat)
                     if word then
                         vip_submit_answer(word)
                     else
-                        set_vip_status("Selesai: Kata kategori habis", Theme.Muted)
+                        set_vip_status("Completed: Category words exhausted.", Theme.Muted)
                     end
                 end
             end
