@@ -446,7 +446,7 @@ end
 -- WORDBANK (KATEGORI DAN JAWAPAN TERBAIK)
 -- ==========================================
 local WordBank = {
-    ["Video Games"] = {
+    ["Video Game"] = {
         "Mario", "Luigi", "Princess Peach", "Bowser", "Toad", "Yoshi", "Wario", "Waluigi", "Daisy", "Rosalina",
         "Birdo", "Kamek", "Bowser Jr", "Koopa Troopa", "Goomba", "Boo", "Chain Chomp", "Lakitu", "Bullet Bill", "Thwomp",
         "Link", "Zelda", "Ganondorf", "Impa", "Midna", "Navi", "Epona", "Revali", "Daruk", "Mipha",
@@ -1044,7 +1044,7 @@ local WordBank = {
         "Halo Braid", "Milkmaid Braid", "Boxer Braids", "Goddess Braids", "Fulani Braids", "Micro Braids", "Senegalese Twists", "Passion Twists", "Marley Twists", "Bantu Knots",
         "Locs", "Sisterlocks", "Freeform Locs", "Wicks", "Finger Coils", "Wash and Go", "Twist Out", "Braid Out", "Silk Press", "Blowout"
     },
-    ["Hal yang Bisa Menyala"] = {
+    ["Benda yang Bercahaya"] = {
         "Lamp", "Candle", "Fire", "Flashlight", "Match", "Torch", "Lantern", "LED Light", "Streetlight", "Nightlight",
         "Fireworks", "Neon Light", "Disco Light", "Lighthouse", "Campfire", "Phone Screen", "Traffic Light", "Emergency Light", "Spotlight", "Shooting Star",
         "Lighter", "Embers", "Camera Flash", "Christmas Lights", "Firefly", "Lava", "Meteor", "Star", "Sun", "Lightning",
@@ -1382,7 +1382,7 @@ local WordBank = {
         "Lapis Lazuli", "Star Butterfly", "Marco Diaz", "Luz Noceda", "Eda Clawthorne", "Amity Blight", "Anne Boonchuy", "Sprig Plantar", "Bluey", "Bingo",
         "Bandit", "Chilli", "Peppa Pig", "George Pig", "Dora", "Boots", "Swiper", "Chase", "Marshall", "Skye"
     },
-    ["Karakter Permainan Video"] = {
+    ["Karakter Video Game"] = {
         "Mario", "Luigi", "Princess Peach", "Bowser", "Link", "Zelda", "Ganondorf", "Sonic", "Tails", "Knuckles",
         "Pikachu", "Kratos", "Master Chief", "CJ", "Trevor Philips", "Michael De Santa", "Franklin Clinton", "Arthur Morgan", "John Marston", "Cloud Strife",
         "Sephiroth", "Tifa Lockhart", "Aerith Gainsborough", "Solid Snake", "Lara Croft", "Jill Valentine", "Leon S. Kennedy", "Chris Redfield", "Sub-Zero", "Scorpion",
@@ -1862,7 +1862,7 @@ local WordBank = {
         "Tusk", "Shark Tooth", "Snake Skin", "Porcupine Quill", "Turtle Shell", "Crab Shell", "Starfish", "Sand Dollar", "Sea Glass", "Icicle",
         "Snowflake", "Hailstone", "Raindrop", "Puddle", "Stream", "Spring Water", "Salt", "Sea Salt", "Geode", "Gold Nugget"
     },
-    ["Permainan Video"] = {
+    ["Video Game"] = {
         "Minecraft", "Roblox", "Fortnite", "PUBG", "Free Fire", "Mobile Legends", "Valorant", "Among Us", "Genshin Impact", "Honkai: Star Rail",
         "Grand Theft Auto V", "Red Dead Redemption 2", "God of War", "The Last of Us", "Elden Ring", "Cyberpunk 2077", "The Witcher 3", "Apex Legends", "Overwatch 2", "Counter-Strike 2",
         "Clash Royale", "Clash of Clans", "Call of Duty", "EA Sports FC", "Super Mario Bros.", "The Legend of Zelda", "Pokemon", "Stardew Valley", "Terraria", "Hollow Knight",
@@ -2459,7 +2459,7 @@ local WordBank = {
         "Moon Mist", "Tiger Tail", "Spumoni", "Stracciatella", "Pistachio Almond", "Espresso", "Cappuccino", "Irish Cream", "Kahlua", "Honey",
         "Honey Lavender", "Earl Grey", "Chai", "Thai Tea", "Hojicha", "Black Sesame", "Sweet Corn", "Avocado Chocolate", "Olive Oil", "Dulce de Leche"
     },
-    ["Hal Yang Menjijikan"] = {
+    ["Hal yang Menjijikkan"] = {
         "Poop", "Feces", "Animal Waste", "Cat Poop", "Dog Poop", "Bird Poop", "Vomit", "Mucus", "Snot", "Phlegm",
         "Spit", "Saliva", "Sweat", "Earwax", "Urine", "Pee", "Pus", "Blood", "Mold", "Rotten Food",
         "Spoiled Milk", "Rotten Eggs", "Rotten Meat", "Garbage", "Trash", "Sewage", "Raw Sewage", "Clogged Toilet", "Dirty Diaper", "Cockroach",
@@ -2561,7 +2561,7 @@ local WordBank = {
         "Sliders", "Garlic Bread", "Breadsticks", "Bruschetta", "Croquette", "Fritter", "Fried Banana", "Tofu", "Tempeh", "Boiled Egg",
         "Deviled Eggs", "Cheese Cubes", "String Cheese", "Jerky", "Beef Jerky", "Bacon", "Sausage", "Shrimp", "Crab Legs", "Lobster Tail"
     },
-    ["Makanan asin"] = {
+    ["Makanan Asin"] = {
         "Potato Chips", "French Fries", "Pretzels", "Salted Peanuts", "Popcorn", "Bacon", "Ham", "Sausage", "Pepperoni", "Salami",
         "Beef Jerky", "Anchovies", "Salted Fish", "Caviar", "Smoked Salmon", "Tuna", "Sardines", "Pickles", "Olives", "Capers",
         "Cheese", "Feta Cheese", "Parmesan", "Cheddar", "Blue Cheese", "Halloumi", "Salted Butter", "Soy Sauce", "Fish Sauce", "Oyster Sauce",
@@ -2714,7 +2714,7 @@ local WordBank = {
         "Rappelling", "Zip-Lining", "Bungee Jumping", "Paragliding", "Hang Gliding", "Teleporting", "Levitating", "Moonwalking", "Shuffling", "Waddling",
         "Scuttling", "Scurrying", "Scampering", "Writhing", "Wiggling", "Squirming", "Inchworming", "Burrowing", "Digging"
     },
-    ["Permainan Roblox"] = {
+    ["Game Roblox"] = {
         "Blox Fruits", "Brookhaven", "Adopt Me", "Tower of Hell", "Jailbreak", "Doors", "Arsenal", "Piggy", "Royale High", "MeepCity",
         "Murder Mystery 2", "Bee Swarm Simulator", "Natural Disaster Survival", "Build A Boat For Treasure", "Pet Simulator 99", "Anime Defenders", "Dress to Impress", "Work at a Pizza Place", "Survive the Killer", "BedWars",
         "Evade", "Fisch", "Rivals", "Blade Ball", "King Legacy", "Mic Up", "Obby Creator", "Escape Room", "Tycoon", "Simulator",
@@ -2762,7 +2762,173 @@ local WordBank = {
         "The Simpsons", "The Office", "Friends", "Brooklyn Nine-Nine", "Looney Tunes", "Charlie Chaplin", "Jim Carrey", "Kevin Hart", "Dave Chappelle", "Rowan Atkinson",
         "Funny Face Filter", "Face Swap", "Stickers", "GIFs", "Emojis", "Satirical News", "Comedy Movie", "Comedy Club", "Improv Show", "Sketch Comedy"
     },
+
+    ["Hewan yang Lebih Besar dari Kamu"] = {"Gajah", "Jerapah", "Badak", "Hipopotamus", "Gorila", "Paus", "Hiu Paus", "Buaya", "Anaconda", "Unta", "Bison", "Rusa Besar", "Beruang Grizzly", "Beruang Kutub", "Singa", "Harimau", "Kuda Nil", "Walrus", "Gajah Laut", "Manta Ray", "Pari", "Hiu Putih Besar", "Paus Biru", "Paus Sperma", "Lumba-lumba Hidung Botol", "Kuda", "Sapi", "Kerbau", "Rusa Kutub", "Beruang Hitam", "Jaguar", "Macan Tutul", "Cheetah", "Zebra", "Wildebeest", "Yak", "Lembu Jantan", "Babi Hutan", "Tapir", "Babirusa", "Okapi", "Naga Komodo", "Penyu Raksasa", "Albatros", "Elang Botak", "Merak", "Bangau", "Flamingo", "Pelikan"},
+    ["Hewan Belang atau Bertotol"] = {"Zebra", "Harimau", "Cheetah", "Macan Tutul", "Jaguar", "Sapi Holstein", "Jerapah", "Kuda Laut Bintik", "Ular Bintik", "Katak Beracun", "Kupu-Kupu Belang", "Ladybug", "Bintang Laut", "Gurita Bintik Biru", "Salamander Belang", "Rubah Bintik", "Anjing Belang", "Kucing Belang", "Harimau Siberia", "Harimau Bengal", "Capung Belang", "Kumbang Totol", "Laba-Laba Bintik", "Ikan Badut", "Ikan Zebra", "Ikan Belang", "Ular Coral", "Biawak Belang", "Kuda Belang", "Rusa Bintik", "Tupai Belang", "Panda Raksasa", "Skunk", "Tapir", "Badger", "Kucing Ocelot", "Serval", "Cheetah Raja", "Harimau Putih", "Kucing Macan Tutul"},
+    ["Alasan Datang Terlambat"] = {"Macet", "Ban Kempes", "Ketiduran", "Alarm Tidak Berbunyi", "Ketinggalan Bus", "Hujan Deras", "Lupa Barang", "Sakit Perut", "Tidak Bisa Parkir", "Kunci Ketinggalan", "HP Mati", "GPS Salah Arah", "Kecelakaan di Jalan", "Antrian Panjang", "Lift Rusak", "Ketinggalan Kereta", "Bensin Habis", "Mogok di Jalan", "Salah Rute", "Kucing Kabur", "Harus Balik ke Rumah", "Terlambat Bangun", "Baju Belum Kering", "Lupa Ada Acara", "Sinyal Merah Terus", "Hewan Menyebrang Jalan", "Jalan Ditutup", "Demonstrasi", "Banjir", "Kabut Tebal", "Sepatu Putus", "Rambut Basah", "Makanan Tumpah ke Baju", "Bertemu Teman Lama", "Antrian ATM Panjang", "Warung Tutup", "Salah Ambil Jalan", "Terlalu Lama di Toilet", "Handphone Hilang", "Harus Jemput Seseorang"},
+    ["Makanan Kaleng"] = {"Sarden", "Tuna Kaleng", "Kornet Sapi", "Kacang Merah", "Jagung Manis", "Tomat Kaleng", "Sup Kaleng", "Ayam Kaleng", "Udang Kaleng", "Kepiting Kaleng", "Tiram Kaleng", "Salmon Kaleng", "Makarel", "Buncis Kaleng", "Kacang Polong", "Jamur Kaleng", "Buah Persik Kaleng", "Nanas Kaleng", "Leci Kaleng", "Mangga Kaleng", "Susu Kaleng", "Susu Kental Manis", "Santan Kaleng", "Kari Kaleng", "Chili Kaleng", "Baked Beans", "Pasta Tomat", "Saus Tomat Kaleng", "Bayam Kaleng", "Asparagus Kaleng", "Artichoke Kaleng", "Rebung Kaleng", "Hati Ayam Kaleng", "Daging Olahan Kaleng", "Lentil Kaleng", "Chickpea Kaleng", "Cumi Kaleng", "Belut Kaleng", "Anchovy Kaleng", "Foie Gras Kaleng"},
+    ["Makanan yang Bisa Digoreng"] = {"Ayam Goreng", "Tempe Goreng", "Tahu Goreng", "Pisang Goreng", "Ubi Goreng", "Singkong Goreng", "Kentang Goreng", "Telur Goreng", "Ikan Goreng", "Udang Goreng", "Bakwan", "Risoles", "Lumpia", "Martabak", "Donat", "Churros", "Mozzarella Sticks", "Onion Ring", "Calamari", "Spring Roll", "Samosa", "Falafel", "Corn Dog", "Fish and Chips", "Schnitzel", "Katsu", "Gyoza Goreng", "Wonton Goreng", "Kroket", "Pastel", "Cireng", "Cilor", "Batagor", "Siomay Goreng", "Nugget", "Sosis Goreng", "Perkedel", "Tahu Isi", "Bakpao Goreng", "Onde-Onde"},
+    ["Bahasa Gaul dan Singkatan Internet"] = {"LOL", "OMG", "BRB", "AFK", "GG", "WTF", "IDK", "IMO", "IMHO", "FYI", "TBH", "LMAO", "ROFL", "SMH", "NGL", "IRL", "DM", "PM", "TBT", "FOMO", "YOLO", "GOAT", "Slay", "Vibe", "Lowkey", "Highkey", "No Cap", "Cap", "Bet", "Sus", "Simp", "Karen", "Boomer", "Flex", "Clout", "Mood", "Salty", "Stan", "Ship", "OTP", "Cringe", "Based", "Ratio", "W", "L", "Hit Different", "Bussin", "Fire", "Lit", "Woke", "Ghost", "Situationship", "Rizz", "NPC", "Main Character", "Red Flag", "Green Flag", "Touch Grass", "Skill Issue"},
+    ["Makanan Asin"] = {"Keripik", "Popcorn Asin", "Pretzel", "Kacang Asin", "Kerupuk", "Olive", "Acar", "Ikan Asin", "Telur Asin", "Tempe Goreng Asin", "Anchovy", "Keju Asin", "Mie Instan", "Sosis", "Bacon", "Ham", "Salami", "Pepperoni", "Beef Jerky", "Dendeng", "Pindang", "Ikan Teri", "Udang Kering", "Ebi", "Terasi", "Petis", "Kecap Asin", "Saus Tiram", "Kripik Singkong Asin", "Kripik Tempe Asin", "Rempeyek", "Emping", "Crackers", "Saltine", "Ritz Crackers", "Peanut Butter Asin", "Miso", "Kimchi", "Sauerkraut", "Capers"},
+    ["Saus dan Bumbu Pelengkap"] = {"Saus Tomat", "Mayones", "Mustard", "Saus Cabai", "Kecap Manis", "Kecap Asin", "Sambal", "Saus BBQ", "Ranch", "Thousand Island", "Caesar", "Vinaigrette", "Saus Teriyaki", "Saus Tiram", "Saus Ikan", "Saus Hoisin", "Sriracha", "Tabasco", "Wasabi", "Soy Sauce", "Worcestershire", "Hollandaise", "Bechamel", "Pesto", "Hummus", "Guacamole", "Salsa", "Tzatziki", "Aioli", "Tartar Sauce", "Cocktail Sauce", "Saus Asam Manis", "Saus Padang", "Bumbu Kacang", "Saus Rendang", "Saus Gulai", "Saus Kari", "Buffalo Sauce", "Honey Mustard", "Blue Cheese"},
+    ["Hal di Taman Hiburan"] = {"Roller Coaster", "Ferris Wheel", "Merry-Go-Round", "Bumper Car", "Wahana Air", "Rumah Hantu", "Terowongan Cinta", "Drop Tower", "Viking", "Kora-Kora", "Flying Fox", "Trampolin", "Balon Udara", "Kereta Mini", "Peta Taman", "Antrian Panjang", "Tiket Masuk", "Penjual Balon", "Cotton Candy", "Popcorn", "Hot Dog", "Suvenir", "Foto Booth", "Karakter Maskot", "Pertunjukan Air Mancur", "Atraksi Sirkus", "Parade", "Kembang Api", "Lampu Warna-Warni", "Musik Keras", "Anak Kecil Menangis", "Grup Keluarga", "Topi Lucu", "Kaca Mata Hitam", "Sepatu Nyaman", "Loker Penitipan", "Peta Lokasi", "Toilet Umum", "Tempat Makan", "Toko Suvenir"},
+    ["Hal di Pesta Pernikahan"] = {"Gaun Pengantin", "Jas Pengantin", "Cincin Kawin", "Buket Bunga", "Kue Pengantin", "Dekorasi Bunga", "Undangan", "Meja Resepsi", "Kursi Tamu", "DJ atau Band", "Foto Booth", "Fotografer", "Videografer", "Bridesmaid", "Groomsmen", "Orang Tua Pengantin", "Lampu Fairy", "Balon", "Pita", "Meja Makanan", "Catering", "MC", "Pemberkatan", "Akad Nikah", "Mas Kawin", "Seserahan", "Hiasan Meja", "Tamu Undangan", "Amplop", "Souvenir Tamu", "Angpao", "Musik Romantis", "Tari Pembuka", "Pidato", "Toast", "Lempar Buket", "Mobil Pengantin", "Dansa", "Lampu Sorot", "Pesta Bujang"},
+    ["Hal yang Lucu dan Bikin Ketawa"] = {"Meme", "Stand-Up Comedy", "Kartun Lucu", "Video Kucing", "Fail Compilation", "Prank", "Dad Joke", "Pun", "Parodi", "Tiktoker Lucu", "Reels Lucu", "Orang Terpeleset", "Bayi Tertawa", "Hewan Bertingkah Lucu", "Sulap Gagal", "Autocorrect Error", "Typo Lucu", "Ekspresi Wajah Lucu", "Kostum Konyol", "Tarian Konyol", "Suara Aneh", "Lagu Parodi", "Film Komedi", "Serial Komedi", "Rowan Atkinson", "Charlie Chaplin", "Kevin Hart", "Mr. Bean", "Monty Python", "SpongeBob", "Tom and Jerry", "Momen Canggung", "Orang Tersandung", "Ketawa Menular", "Joke Receh", "Bapak Bapak Jokes", "Teman yang Konyol", "Situasi Absurd", "Reaksi Lebay", "Ekspresi Kaget"},
+    ["Hal yang Menjijikkan"] = {"Sampah", "Kotoran", "Muntah", "Ingus", "Lendir", "Lumpur", "Cairan Busuk", "Bau Kaki", "Bau Ketiak", "Telur Busuk", "Daging Busuk", "Susu Basi", "Jamur pada Makanan", "Kecoa", "Lalat", "Belatung", "Cacing", "Lintah", "Laba-Laba Besar", "Lipan", "Kutu", "Tungau", "Kotoran Hewan", "Bau Selokan", "Air Kotor", "Toilet Kotor", "Comberan", "Bangkai", "Nanah", "Darah Beku", "Kotoran Hidung", "Kotoran Telinga", "Kulit Mengelupas", "Luka Bernanah", "Siput Lendir", "Katak Berbisa", "Ular Berbisa", "Sampah Organik", "Minyak Jelantah", "Limbah Pabrik"},
+    ["Hal yang Menggigit atau Menyengat"] = {"Nyamuk", "Lebah", "Tawon", "Semut Api", "Laba-Laba", "Kalajengking", "Kelabang", "Lipan", "Kutu", "Tungau", "Kutu Busuk", "Kutu Rambut", "Kepiting", "Udang", "Lobster", "Ular", "Buaya", "Piranha", "Belut Listrik", "Ubur-Ubur", "Bulu Babi", "Lionfish", "Hiu", "Anjing", "Kucing", "Harimau", "Singa", "Serigala", "Rubah", "Monyet", "Hamster", "Kelinci", "Tupai", "Semut Hitam", "Kumbang Tanduk", "Capung", "Belalang", "Jangkrik", "Kecoa", "Rayap"},
+    ["Hal yang Bisa Dipanggang"] = {"Roti", "Pizza", "Kue", "Cookies", "Brownies", "Muffin", "Croissant", "Bagel", "Pretzel", "Lasagna", "Macaroni Cheese", "Chicken Pie", "Apple Pie", "Cheesecake", "Banana Bread", "Carrot Cake", "Cinnamon Roll", "Puff Pastry", "Quiche", "Frittata", "Roast Chicken", "Daging Panggang", "Salmon Panggang", "Kentang Panggang", "Ubi Panggang", "Jagung Panggang", "Paprika Panggang", "Zucchini Panggang", "Terong Panggang", "Jamur Panggang", "Bawang Panggang", "Tiramisu Panggang", "Soufflé", "Pavlova", "Tart", "Galette", "Focaccia", "Calzone", "Stromboli", "Empanada"},
+    ["Karakter Video Game"] = {"Mario", "Luigi", "Link", "Zelda", "Samus", "Pikachu", "Master Chief", "Kratos", "Nathan Drake", "Lara Croft", "Sonic", "Tails", "Knuckles", "Cloud Strife", "Sephiroth", "Tifa Lockhart", "Aerith", "Solid Snake", "Geralt", "Ezio", "Altair", "Joel", "Ellie", "Aloy", "Jin Sakai", "Arthur Morgan", "CJ", "Trevor", "Michael", "Franklin", "Niko Bellic", "Agent 47", "Doom Slayer", "V", "2B", "9S", "Bayonetta", "Dante", "Nero", "Vergil", "Sub-Zero", "Scorpion", "Liu Kang", "Raiden", "Ryu", "Ken", "Chun-Li", "Mega Man", "Pac-Man", "Kirby"},
+    ["Video Game"] = {"Minecraft", "Roblox", "Fortnite", "PUBG", "Free Fire", "Mobile Legends", "Valorant", "Among Us", "Genshin Impact", "Honkai Star Rail", "GTA V", "Red Dead Redemption 2", "God of War", "The Last of Us", "Elden Ring", "Cyberpunk 2077", "The Witcher 3", "Apex Legends", "Overwatch 2", "Counter-Strike 2", "Clash Royale", "Clash of Clans", "Call of Duty", "EA FC", "Super Mario Bros", "Zelda", "Pokemon", "Stardew Valley", "Terraria", "Hollow Knight", "Celeste", "Undertale", "Cuphead", "Hades", "Dead Cells", "Sekiro", "Dark Souls", "Resident Evil", "Devil May Cry", "Street Fighter", "Mortal Kombat", "Tekken", "FIFA", "NBA 2K", "Dota 2", "League of Legends", "Rocket League", "Fall Guys", "Animal Crossing", "Persona 5"},
+    ["Hal tentang Musim Dingin"] = {"Salju", "Mantel Tebal", "Syal", "Sarung Tangan", "Topi Kupluk", "Sepatu Bot Salju", "Ski", "Snowboard", "Seluncuran Salju", "Perosotan Es", "Boneka Salju", "Perang Bola Salju", "Perapian", "Cokelat Panas", "Sup Hangat", "Jaket Tebal", "Selimut", "Kaus Kaki Tebal", "Embun Beku", "Es Batu di Jalan", "Pohon Natal", "Lampu Natal", "Kado Natal", "Rusa Kutub", "Santa Claus", "Salju Turun", "Kabut Dingin", "Hari Pendek", "Malam Panjang", "Bintang Salju", "Kartu Tahun Baru", "Kembang Api Malam Tahun Baru", "Sup Jagung", "Wedang Jahe", "Kolak", "Jaket Bulu", "Heater", "Selimut Elektrik", "Tahun Baru", "Liburan Sekolah"},
 }
+
+-- ==========================================
+-- CATEGORY ALIAS (English → Indonesia)
+-- ==========================================
+local CategoryAlias = {
+    ["Animals"] = "Hewan",
+    ["Animals Bigger Than You"] = "Hewan yang Lebih Besar dari Kamu",
+    ["Animals That Eat Meat"] = "Hewan Pemakan Daging",
+    ["Animals That Eat Plants"] = "Hewan Pemakan Tumbuhan",
+    ["Animals That Live in Cold Places"] = "Hewan yang Hidup di Tempat Dingin",
+    ["Animals With Fur"] = "Hewan Berbulu",
+    ["Animals With Stripes or Spots"] = "Hewan Belang atau Bertotol",
+    ["Anime Characters"] = "Karakter Anime",
+    ["Apps"] = "Aplikasi",
+    ["Bad Habits"] = "Kebiasaan Buruk",
+    ["Bedtime Routine"] = "Rutinitas Sebelum Tidur",
+    ["Birds"] = "Burung",
+    ["Body Parts"] = "Bagian Tubuh",
+    ["Boys' Names"] = "Nama Anak Laki-laki",
+    ["Brands"] = "Merek",
+    ["Buildings and Places"] = "Bangunan dan Tempat",
+    ["Capital Cities"] = "Ibu Kota Negara",
+    ["Car Brands"] = "Merek Mobil",
+    ["Cartoon Characters"] = "Karakter Kartun",
+    ["Cartoons and TV Shows"] = "Kartun dan Acara TV",
+    ["Chores"] = "Pekerjaan Rumah",
+    ["Clothing Types"] = "Jenis Pakaian",
+    ["Colors"] = "Warna",
+    ["Compliments"] = "Pujian",
+    ["Countries"] = "Negara",
+    ["Crunchy Foods"] = "Makanan Renyah",
+    ["Desserts"] = "Makanan Penutup",
+    ["Drinks"] = "Minuman",
+    ["Electronics"] = "Barang Elektronik",
+    ["Emotions"] = "Emosi",
+    ["Excuses for Being Late"] = "Alasan Datang Terlambat",
+    ["Physical Exercises"] = "Olahraga dan Latihan",
+    ["Expensive Things"] = "Barang Mahal",
+    ["Fast Food Restaurants"] = "Restoran Cepat Saji",
+    ["Fictional Creatures"] = "Makhluk Fiksi",
+    ["Flowers and Plants"] = "Bunga dan Tanaman",
+    ["Foods"] = "Makanan",
+    ["Canned Foods"] = "Makanan Kaleng",
+    ["Foods You Can Fry"] = "Makanan yang Bisa Digoreng",
+    ["Foods You Eat With a Spoon"] = "Makanan yang Dimakan Pakai Sendok",
+    ["Foods You Eat With Your Hands"] = "Makanan yang Dimakan Pakai Tangan",
+    ["Fruits and Vegetables"] = "Buah dan Sayuran",
+    ["Furniture"] = "Furnitur",
+    ["Gems, Rocks and Metals"] = "Permata, Batu, dan Logam",
+    ["Girls' Names"] = "Nama Anak Perempuan",
+    ["Hairstyles"] = "Gaya Rambut",
+    ["Hobbies"] = "Hobi",
+    ["Holidays and Celebrations"] = "Hari Raya dan Perayaan",
+    ["Ice Cream Flavors"] = "Rasa Es Krim",
+    ["Indoor Activities"] = "Kegiatan di Dalam Ruangan",
+    ["Insects and Bugs"] = "Serangga",
+    ["Internet Slang and Acronyms"] = "Bahasa Gaul dan Singkatan Internet",
+    ["Jobs"] = "Pekerjaan",
+    ["Junk Food"] = "Makanan Cepat Saji dan Jajanan",
+    ["Languages"] = "Bahasa",
+    ["Mammals"] = "Mamalia",
+    ["Minecraft Items"] = "Item Minecraft",
+    ["Movies"] = "Film",
+    ["Musical Instruments"] = "Alat Musik",
+    ["Outdoor Activities"] = "Kegiatan di Luar Ruangan",
+    ["Reptiles"] = "Reptil",
+    ["Roblox Games"] = "Game Roblox",
+    ["Salty Foods"] = "Makanan Asin",
+    ["Sauces and Condiments"] = "Saus dan Bumbu Pelengkap",
+    ["School Supplies"] = "Perlengkapan Sekolah",
+    ["Sea Creatures"] = "Makhluk Laut",
+    ["Snacks"] = "Camilan",
+    ["Sports"] = "Olahraga",
+    ["Sports Equipment"] = "Peralatan Olahraga",
+    ["Steps in a Morning Routine"] = "Rutinitas Pagi",
+    ["Summer Things"] = "Hal-hal Musim Panas",
+    ["Superheroes and Villains"] = "Pahlawan Super dan Penjahat",
+    ["Superpowers"] = "Kekuatan Super",
+    ["Things at a Beach"] = "Hal-hal di Pantai",
+    ["Things at a Grocery Store"] = "Barang di Supermarket",
+    ["Things at a Party"] = "Hal-hal di Pesta",
+    ["Things at a Restaurant"] = "Hal-hal di Restoran",
+    ["Things at a Theme Park"] = "Hal di Taman Hiburan",
+    ["Things at a Wedding"] = "Hal di Pesta Pernikahan",
+    ["Things at an Airport"] = "Hal-hal di Bandara",
+    ["Things at the Mall"] = "Hal-hal di Mal",
+    ["Things Bigger Than a Car"] = "Benda yang Lebih Besar dari Mobil",
+    ["Things in a Backpack"] = "Isi Tas Ransel",
+    ["Things in a Bathroom"] = "Barang di Kamar Mandi",
+    ["Things in a Bedroom"] = "Benda di Kamar Tidur",
+    ["Things in a Car"] = "Benda di Mobil",
+    ["Things in a City"] = "Benda di kota",
+    ["Things in a Classroom"] = "Benda di Ruang Kelas",
+    ["Things in a Fridge"] = "Benda di Kulkas",
+    ["Things in a Garden"] = "Benda di Kebun",
+    ["Things in a Hospital"] = "Hal-hal di Rumah Sakit",
+    ["Things in a House"] = "Hal-hal di Rumah",
+    ["Things in a Kitchen"] = "Barang di Dapur",
+    ["Things in a Suitcase"] = "Barang di Dalam Koper",
+    ["Things in Nature"] = "Benda di Alam",
+    ["Things in Space"] = "Hal-hal di Luar Angkasa",
+    ["Things in the Ocean"] = "Hal-hal di Laut",
+    ["Things Made of Metal"] = "Benda dari Logam",
+    ["Things Made of Plastic"] = "Benda yang terbuat dari plastik",
+    ["Things Made of Wood"] = "Benda dari kayu",
+    ["Things on a Farm"] = "Hal-hal di Peternakan",
+    ["Things Smaller Than a Shoe"] = "Benda yang lebih kecil dari sepatu",
+    ["Things That Are Black"] = "Benda berwarna hitam",
+    ["Things That Are Blue"] = "Hal-hal Berwarna Biru",
+    ["Things That Are Cold"] = "Hal yang Dingin",
+    ["Things That Are Cute and Adorable"] = "Hal yang Lucu dan Bikin Ketawa",
+    ["Things That Are Funny"] = "Hal yang Lucu",
+    ["Things That Are Green"] = "Hal-hal Berwarna Hijau",
+    ["Things That Are Gross"] = "Hal yang Menjijikkan",
+    ["Things That Are Heavy"] = "Benda yang berat",
+    ["Things That Are Hot"] = "Hal yang Panas",
+    ["Things That Are Red"] = "Hal-hal Berwarna Merah",
+    ["Things That Are Round"] = "Benda yang Bulat",
+    ["Things That Are Sharp"] = "Benda Tajam",
+    ["Things That Are Soft"] = "Benda yang Lembut",
+    ["Things That Are Sweet"] = "Benda yang Manis",
+    ["Things That Are White"] = "Benda yang Berwarna Putih",
+    ["Things That Are Yellow"] = "Benda berwarna kuning",
+    ["Things That Bite or Sting"] = "Hal yang Menggigit atau Menyengat",
+    ["Things That Come in Pairs"] = "Benda yang Berpasangan",
+    ["Things That Can Fly"] = "Hal yang Bisa Terbang",
+    ["Things That Glow"] = "Benda yang Bercahaya",
+    ["Things That Grow"] = "Hal yang Tumbuh",
+    ["Things That Have a Tail"] = "Benda yang punya ekor",
+    ["Things That Make Noise"] = "Benda yang Berisik",
+    ["Things That Make You Cry"] = "Hal yang Bikin Nangis",
+    ["Things That Smell Good"] = "Benda yang Wangi",
+    ["Things That Spin"] = "Benda yang Berputar",
+    ["Things That Use Electricity"] = "Benda yang Menggunakan Listrik",
+    ["Things That Have Legs"] = "Benda yang Punya Kaki",
+    ["Foods You Can Bake"] = "Hal yang Bisa Dipanggang",
+    ["Things You Can Do on a Phone"] = "Hal yang Bisa Dilakukan di HP",
+    ["Things You Can Throw"] = "Benda yang Bisa Dilempar",
+    ["Types of Fish"] = "Jenis Ikan",
+    ["Vehicles"] = "Kendaraan",
+    ["Video Game Characters"] = "Karakter Video Game",
+    ["Video Games"] = "Video Game",
+    ["Ways to Move"] = "Cara Bergerak",
+    ["Weapons"] = "Senjata",
+    ["Weather and Disasters"] = "Cuaca dan Bencana",
+    ["Winter Things"] = "Hal tentang Musim Dingin",
+}
+
 
 local Theme = {
     Bg = Color3.fromRGB(14, 17, 26),
@@ -3022,7 +3188,7 @@ local vip_cat_caption = Instance.new("TextLabel")
 vip_cat_caption.Size = UDim2.new(1, -12, 0, 14)
 vip_cat_caption.Position = UDim2.fromOffset(6, 4)
 vip_cat_caption.BackgroundTransparency = 1
-vip_cat_caption.Text = "KATEGORI TERKUNCI (👑WATVIP)"
+vip_cat_caption.Text = "Locked Category: (👑WATVIP)"
 vip_cat_caption.TextColor3 = Theme.Gold
 vip_cat_caption.Font = Enum.Font.GothamBold
 vip_cat_caption.TextSize = 8
@@ -3033,7 +3199,7 @@ local vip_cat_value = Instance.new("TextLabel")
 vip_cat_value.Size = UDim2.new(1, -12, 0, 22)
 vip_cat_value.Position = UDim2.fromOffset(6, 20)
 vip_cat_value.BackgroundTransparency = 1
-vip_cat_value.Text = "Menunggu..."
+vip_cat_value.Text = "Waiting..."
 vip_cat_value.TextColor3 = Theme.Gold
 vip_cat_value.Font = Enum.Font.GothamBold
 vip_cat_value.TextSize = 12
@@ -3045,7 +3211,7 @@ local vip_ans_btn = Instance.new("TextButton")
 vip_ans_btn.Size = UDim2.new(1, 0, 0, 30)
 vip_ans_btn.Position = UDim2.fromOffset(0, 58)
 vip_ans_btn.BackgroundColor3 = Theme.Green
-vip_ans_btn.Text = "Auto Isi & Kirim: ON"
+vip_ans_btn.Text = "Auto Answer: ON"
 vip_ans_btn.TextColor3 = Theme.Text
 vip_ans_btn.Font = Enum.Font.GothamBold
 vip_ans_btn.TextSize = 10
@@ -3067,7 +3233,7 @@ local vip_status_bar = Instance.new("TextLabel")
 vip_status_bar.Size = UDim2.new(1, 0, 0, 28)
 vip_status_bar.Position = UDim2.fromOffset(0, 194)
 vip_status_bar.BackgroundColor3 = Theme.Row
-vip_status_bar.Text = "Status: Terkunci (Butuh Key WatVIP)"
+vip_status_bar.Text = "Status: Locked (WatVIP Key Required)"
 vip_status_bar.TextColor3 = Theme.Muted
 vip_status_bar.Font = Enum.Font.Gotham
 vip_status_bar.TextSize = 9
@@ -3165,7 +3331,7 @@ local function set_vip_status(msg, color)
 end
 
 -- ==========================================
--- PAGE 2: TAB 🎖️WatFREE (Next Kata 0/10 • Tulis dan Kirim Manual)
+-- PAGE 2: TAB 🎖️WatFREE (Next Kata 0/20 • Tulis dan Kirim Manual)
 -- ==========================================
 local free_page = Instance.new("Frame")
 free_page.Size = UDim2.new(1, -16, 1, -74)
@@ -3185,7 +3351,7 @@ local free_cat_caption = Instance.new("TextLabel")
 free_cat_caption.Size = UDim2.new(1, -12, 0, 14)
 free_cat_caption.Position = UDim2.fromOffset(6, 4)
 free_cat_caption.BackgroundTransparency = 1
-free_cat_caption.Text = "KATEGORI TERKUNCI (🎖️WATFREE • MAKS 20 KATA)"
+free_cat_caption.Text = "Locked Category: (🎖️WATFREE • MAKS 20 KATA)"
 free_cat_caption.TextColor3 = Theme.Orange
 free_cat_caption.Font = Enum.Font.GothamBold
 free_cat_caption.TextSize = 8
@@ -3196,7 +3362,7 @@ local free_cat_value = Instance.new("TextLabel")
 free_cat_value.Size = UDim2.new(1, -12, 0, 22)
 free_cat_value.Position = UDim2.fromOffset(6, 20)
 free_cat_value.BackgroundTransparency = 1
-free_cat_value.Text = "Menunggu..."
+free_cat_value.Text = "Waiting..."
 free_cat_value.TextColor3 = Theme.Gold
 free_cat_value.Font = Enum.Font.GothamBold
 free_cat_value.TextSize = 12
@@ -3344,9 +3510,9 @@ info_body.Size = UDim2.new(1, -12, 1, -8)
 info_body.Position = UDim2.fromOffset(6, 4)
 info_body.BackgroundTransparency = 1
 info_body.Text = [[
-WatFREE: Auto cek kategori, batas 10 kata, tulis & kirim manual.
-Ingin akses WatVIP tanpa batas? Ambil Key gratis melalui link Get Key atau beli!
-Manfaat WatVIP: Auto isi & kirim otomatis tanpa batas 10 kata, respon cepat & semua kategori.
+WatFREE: Automatically checks categories, 20-word limit, manual writing & sending.
+Want unlimited access to WatVIP? Get a free key through the Get Key link or purchase one!
+WatVIP Benefits: Automatic filling & sending with no 20-word limit, faster responses, and access to all categories.
 ]]
 info_body.TextColor3 = Theme.Text
 info_body.Font = Enum.Font.Gotham
@@ -3376,7 +3542,7 @@ local dc_text = Instance.new("TextLabel")
 dc_text.Size = UDim2.new(1, -28, 0, 34)
 dc_text.Position = UDim2.fromOffset(22, 5)
 dc_text.BackgroundTransparency = 1
-dc_text.Text = "Butuh bantuan, lapor bug, atau saran kategori? Join Discord:"
+dc_text.Text = "Need help, want to report a bug, or found a missing category? Join our Discord:"
 dc_text.TextColor3 = Theme.Text
 dc_text.Font = Enum.Font.Gotham
 dc_text.TextSize = 8
@@ -3407,10 +3573,10 @@ local function refresh_vip_lock_state()
 
     if is_vip_unlocked then
         status_header_lbl.Text = 'STATUS : 👑<font color="#2EC470">W</font><font color="#FFFFFF">at</font><font color="#F5C430">VIP</font>'
-        set_vip_status(vip_current_cat and ("Kategori terkunci: " .. vip_current_cat) or "Menunggu kategori...", Theme.Green)
+        set_vip_status(vip_current_cat and ("Locked Category: " .. vip_current_cat) or "Waiting for category...", Theme.Green)
     else
         status_header_lbl.Text = 'STATUS : 🎖️<font color="#2EC470">W</font><font color="#FFFFFF">at</font><font color="#FF8C24">FREE</font>'
-        set_vip_status("Terkunci (Butuh Key WatVIP)", Theme.Muted)
+        set_vip_status("Locked (WatVIP Key Required)", Theme.Muted)
     end
 end
 
@@ -3462,7 +3628,7 @@ end)
 get_key_btn.Activated:Connect(function()
     local copied = copy_to_clipboard(GET_KEY_LINK)
     if copied then
-        get_key_btn.Text = "Link Get Key Berhasil Disalin!"
+        get_key_btn.Text = "Get Key Link Copied Successfully!"
         get_key_btn.BackgroundColor3 = Theme.Green
         get_key_btn.TextColor3 = Theme.Text
     else
@@ -3656,13 +3822,21 @@ local function scan_raw_category()
                 if not string.find(path, "CoreGui") and not string.find(path, "Console") then
                     local txt = clean_text(v.Text)
                     if txt ~= "" and #txt <= 60 then
+                        -- Resolve alias: kalau English, tukar ke Indonesia
+                        local resolved = CategoryAlias[v.Text] or CategoryAlias[txt] or nil
+                        local search_txt = txt
+
                         for cat, _ in pairs(WordBank) do
                             local low_cat = string.lower(cat)
-                            if txt == low_cat or string.find(txt, low_cat, 1, true) then
-                                local s = score_roll_or_banner(v, cat)
+                            -- Match terus (Indonesia) atau via alias (English)
+                            local direct_match = search_txt == low_cat or string.find(search_txt, low_cat, 1, true)
+                            local alias_match = resolved and string.lower(resolved) == low_cat
+                            if direct_match or alias_match then
+                                local target_cat = alias_match and resolved or cat
+                                local s = score_roll_or_banner(v, target_cat)
                                 if s > best_score then
                                     best_score = s
-                                    best_cat = cat
+                                    best_cat = target_cat
                                 end
                             end
                         end
@@ -3873,7 +4047,7 @@ local function vip_submit_answer(word)
     -- Semak fasa isi jawapan (tunggu TextBox jawapan muncul & kelihatan)
     local box = find_answer_textbox()
     if not box or not box.Parent then
-        set_vip_status("Menunggu fasa isi jawaban...", Theme.Muted)
+        set_vip_status("Waiting for the answer-filling phase...", Theme.Muted)
         return false
     end
 
@@ -3913,7 +4087,7 @@ local function on_vip_category_settled(cat)
     vip_cat_value.Text = vip_current_cat
     vip_cat_value.TextColor3 = Theme.Green
     if is_vip_unlocked then
-        set_vip_status("Kategori terkunci: " .. vip_current_cat, Theme.Green)
+        set_vip_status("Locked Category: " .. vip_current_cat, Theme.Green)
     end
 end
 
@@ -3922,16 +4096,16 @@ vip_ans_btn.Activated:Connect(function()
     vip_auto_answer = not vip_auto_answer
     if vip_auto_answer then
         vip_ans_btn.BackgroundColor3 = Theme.Green
-        vip_ans_btn.Text = "Auto Isi & Kirim: ON"
+        vip_ans_btn.Text = "Auto Answe: ON"
         if vip_current_cat and vip_finished_cats[vip_current_cat] then
             set_vip_status("Selesai: Kata kategori habis", Theme.Muted)
         else
-            set_vip_status("Auto isi & kirim aktif", Theme.Green)
+            set_vip_status("Auto Answer aktif", Theme.Green)
         end
     else
         vip_ans_btn.BackgroundColor3 = Theme.Red
-        vip_ans_btn.Text = "Auto Isi & Kirim: OFF"
-        set_vip_status("Auto isi & kirim OFF", Theme.Muted)
+        vip_ans_btn.Text = "Auto Answer: OFF"
+        set_vip_status("Auto Answer OFF", Theme.Muted)
     end
 end)
 
@@ -3955,7 +4129,7 @@ end)
 -- ==========================================
 local function refresh_free_ui()
     if not free_current_cat then
-        free_cat_value.Text = "Menunggu..."
+        free_cat_value.Text = "Waiting..."
         free_cat_value.TextColor3 = Theme.Gold
         free_preview_label.Text = "Kata Berikutnya: -"
         free_next_btn.Text = "Next Kata (0/" .. WATFREE_MAX_WORDS .. ") • Tulis dan Kirim Manual"
@@ -4010,7 +4184,7 @@ local function on_free_category_settled(cat)
     end
     free_switch_ticks = 0
     refresh_free_ui()
-    set_free_status("Kategori terkunci: " .. free_current_cat, Theme.Green)
+    set_free_status("Locked Category: " .. free_current_cat, Theme.Green)
 end
 
 free_cat_btn.Activated:Connect(function()
@@ -4029,7 +4203,7 @@ end)
 
 free_next_btn.Activated:Connect(function()
     if not free_current_cat then
-        set_free_status("Menunggu kategori terdeteksi...", Theme.Gold)
+        set_free_status("Waiting for category detection...", Theme.Gold)
         return
     end
 
