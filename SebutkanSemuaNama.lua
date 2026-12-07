@@ -3297,7 +3297,7 @@ key_input.Size = UDim2.new(1, -12, 0, 26)
 key_input.Position = UDim2.fromOffset(6, 48)
 key_input.BackgroundColor3 = Theme.Row
 key_input.Text = ""
-key_input.PlaceholderText = "Contoh: FREE-3AKS-XICF-7AMH"
+key_input.PlaceholderText = "Enter Your Key"
 key_input.PlaceholderColor3 = Theme.Muted
 key_input.TextColor3 = Theme.Text
 key_input.Font = Enum.Font.GothamBold
@@ -3658,17 +3658,17 @@ info_tab_btn.Activated:Connect(function() switch_tab("info") end)
 copy_dc_btn.Activated:Connect(function()
     local copied = copy_to_clipboard(DISCORD_INVITE_LINK)
     if copied then
-        copy_dc_btn.Text = "Link Discord Disalin!"
+        copy_dc_btn.Text = ""
         copy_dc_btn.BackgroundColor3 = Theme.Green
         copy_dc_btn.TextColor3 = Theme.Text
     else
-        copy_dc_btn.Text = "Salin Gagal (Cek Executor)"
+        copy_dc_btn.Text = "Copy Failed (Check Executor)"
         copy_dc_btn.BackgroundColor3 = Theme.Red
         copy_dc_btn.TextColor3 = Theme.Text
     end
     task.delay(1.5, function()
         if copy_dc_btn and copy_dc_btn.Parent then
-            copy_dc_btn.Text = "Copy Link Discord"
+            copy_dc_btn.Text = "Copy Discord Link Copied!"
             copy_dc_btn.BackgroundColor3 = Theme.Accent
             copy_dc_btn.TextColor3 = Theme.Bg
         end
@@ -4053,7 +4053,7 @@ local vip_submitting = false
 local function vip_submit_answer(word)
     if not is_vip_unlocked or vip_submitting then return false end
 
-    -- Semak fasa isi jawapan (tunggu TextBox jawapan muncul & kelihatan)
+    -- Semak fasa isi jawapan aktif
     local box = find_answer_textbox()
     if not box or not box.Parent then
         set_vip_status("Waiting for the answer-filling phase...", Theme.Muted)
@@ -4062,23 +4062,28 @@ local function vip_submit_answer(word)
 
     vip_submitting = true
 
-    -- FireServer (primary — works on mobile & PC, bypass UI terus ke server)
+    -- Hantar terus melalui FireServer tanpa simulasi klik/mouse
     if _submit_remote then
         pcall(function() _submit_remote:FireServer(word) end)
-        set_vip_status("Send: " .. word, Theme.Green)
+        set_vip_status("Kirim: " .. word, Theme.Green)
         task.delay(0.15, function() vip_submitting = false end)
         return true
     end
 
-    -- Fallback: re-attempt find remote then fire
-    pcall(function()
-        local Remotes = RS:WaitForChild("Remotes", 5)
-        local SubmitWord = Remotes:WaitForChild("SubmitWord", 5)
+    -- Remote belum jumpa: cuba sekali lagi tanpa blocking UI
+    local ok = pcall(function()
+        local Remotes = RS:WaitForChild("Remotes", 3)
+        local SubmitWord = Remotes:WaitForChild("SubmitWord", 3)
         _submit_remote = SubmitWord
         SubmitWord:FireServer(word)
     end)
 
-    set_vip_status("Kirim (retry): " .. word, Theme.Green)
+    if ok then
+        set_vip_status("Kirim: " .. word, Theme.Green)
+    else
+        set_vip_status("Remote tak jumpa — SubmitWord", Theme.Muted)
+    end
+
     task.delay(0.2, function() vip_submitting = false end)
     return true
 end
@@ -4251,7 +4256,7 @@ free_next_btn.Activated:Connect(function()
     free_word_index[free_current_cat] = picked_idx
     free_copied_words[free_current_cat][clean_text(picked_word)] = true
     free_copied_count[free_current_cat] = count + 1
-    free_preview_label.Text = "Kata Dipilih: " .. picked_word
+    free_preview_label.Text = "Selected Word: " .. picked_word
     set_free_status("Kata: " .. picked_word .. " (Write & Send Manually)", Theme.Green)
     free_next_btn.Text = "Next Word (" .. free_copied_count[free_current_cat] .. "/" .. WATFREE_MAX_WORDS .. ") • Write and Send Manually"
 end)
